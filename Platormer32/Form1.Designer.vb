@@ -24,6 +24,7 @@ Partial Class Form1
     Private Sub InitializeComponent()
         Me.Player = New System.Windows.Forms.Button()
         Me.Floor = New System.Windows.Forms.Button()
+        Me.Wall = New System.Windows.Forms.Button()
         Me.SuspendLayout()
         '
         'Player
@@ -44,11 +45,21 @@ Partial Class Form1
         Me.Floor.Text = "Chão"
         Me.Floor.UseVisualStyleBackColor = True
         '
+        'Wall
+        '
+        Me.Wall.Location = New System.Drawing.Point(363, 240)
+        Me.Wall.Name = "Wall"
+        Me.Wall.Size = New System.Drawing.Size(75, 169)
+        Me.Wall.TabIndex = 2
+        Me.Wall.Text = "Parede"
+        Me.Wall.UseVisualStyleBackColor = True
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Floor)
         Me.Controls.Add(Me.Player)
         Me.Name = "Form1"
@@ -59,4 +70,5 @@ Partial Class Form1
 
     Friend WithEvents Player As Button
     Friend WithEvents Floor As Button
+    Friend WithEvents Wall As Button
 End Class

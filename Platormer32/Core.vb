@@ -14,30 +14,52 @@
     Public Sub tratarInput(dx As Integer, dy As Integer)
         If dx = 0 AndAlso dy = 0 Then Exit Sub
 
-        'calcular colisão (Player e Floor)
+        Dim obstaculos As Control() = {Floor, Wall}
 
-        If Player.Bounds.IntersectsWith(Floor.Bounds) Then
+        ' 1. Movimento e colisão no eixo X
+        Dim proximoX As Integer = playerPos.X + dx * velocidade
+        Dim rectX As New Rectangle(proximoX, playerPos.Y, Player.Width, Player.Height)
+
+        For Each obs In obstaculos
+            If rectX.IntersectsWith(obs.Bounds) Then
 #If DEBUG Then
-            Debug.WriteLine("boop.")
+                Debug.WriteLine($"boop X em {obs.Name}.")
 #End If
-
-            If dy > 0 Then ' Movendo para baixo
-                playerPos.Y = Floor.Top - Player.Height
-            ElseIf dy < 0 Then ' Movendo para cima
-                playerPos.Y = Floor.Bottom
+                If dx > 0 Then
+                    proximoX = obs.Left - Player.Width
+                ElseIf dx < 0 Then
+                    proximoX = obs.Right
+                End If
+                rectX.X = proximoX
             End If
-        End If
+        Next
+        playerPos.X = proximoX
 
-        playerPos.X += dx * velocidade
-        playerPos.Y += dy * velocidade
+        ' 2. Movimento e colisão no eixo Y
+        Dim proximoY As Integer = playerPos.Y + dy * velocidade
+        Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
 
-        'Button1.Location = playerPos
+        For Each obs In obstaculos
+            If rectY.IntersectsWith(obs.Bounds) Then
+#If DEBUG Then
+                Debug.WriteLine($"boop Y em {obs.Name}.")
+#End If
+                If dy > 0 Then
+                    proximoY = obs.Top - Player.Height
+                ElseIf dy < 0 Then
+                    proximoY = obs.Bottom
+                End If
+                rectY.Y = proximoY
+            End If
+        Next
+        playerPos.Y = proximoY
+
+        ' Aplica na tela
         Player.Left = playerPos.X
         Player.Top = playerPos.Y
 
 #If DEBUG Then
         nerdisse()
-
         Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}")
 #End If
     End Sub
