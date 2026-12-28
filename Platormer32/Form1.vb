@@ -69,7 +69,14 @@ Public Class Form1
         Player.Left = playerPos.X
         Player.Top = playerPos.Y
 
+#If DEBUG Then
+        nerdisse()
+#End If
         Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}")
+    End Sub
+    Private Sub nerdisse()
+        'change title
+        Me.Text = $"Input tratado -> X={playerPos.X}, Y={playerPos.Y}"
     End Sub
 
     Public Sub loopPrincipal()
