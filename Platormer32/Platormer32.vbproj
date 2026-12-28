@@ -73,6 +73,15 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Animation\AnimMain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Animation\TB2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Animation\TB.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Core.vb">
       <SubType>Form</SubType>
     </Compile>

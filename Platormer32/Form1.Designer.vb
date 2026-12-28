@@ -26,9 +26,10 @@ Partial Class Form1
         Me.Floor = New System.Windows.Forms.Button()
         Me.Wall = New System.Windows.Forms.Button()
         Me.Platform2 = New System.Windows.Forms.CheckedListBox()
-        Me.Platform3 = New System.Windows.Forms.HScrollBar()
         Me.Platform1 = New System.Windows.Forms.TrackBar()
+        Me.Platform3 = New System.Windows.Forms.TrackBar()
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Player
@@ -67,27 +68,29 @@ Partial Class Form1
         Me.Platform2.Size = New System.Drawing.Size(67, 184)
         Me.Platform2.TabIndex = 3
         '
-        'Platform3
-        '
-        Me.Platform3.Location = New System.Drawing.Point(552, 317)
-        Me.Platform3.Name = "Platform3"
-        Me.Platform3.Size = New System.Drawing.Size(236, 21)
-        Me.Platform3.TabIndex = 4
-        '
         'Platform1
         '
         Me.Platform1.Location = New System.Drawing.Point(12, 293)
+        Me.Platform1.Maximum = 50
         Me.Platform1.Name = "Platform1"
         Me.Platform1.Size = New System.Drawing.Size(243, 45)
         Me.Platform1.TabIndex = 5
+        '
+        'Platform3
+        '
+        Me.Platform3.Location = New System.Drawing.Point(545, 293)
+        Me.Platform3.Maximum = 50
+        Me.Platform3.Name = "Platform3"
+        Me.Platform3.Size = New System.Drawing.Size(243, 45)
+        Me.Platform3.TabIndex = 6
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
-        Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Platform3)
+        Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Platform2)
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Floor)
@@ -95,6 +98,7 @@ Partial Class Form1
         Me.Name = "Form1"
         Me.Text = "Form1"
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -104,6 +108,6 @@ Partial Class Form1
     Friend WithEvents Floor As Button
     Friend WithEvents Wall As Button
     Friend WithEvents Platform2 As CheckedListBox
-    Friend WithEvents Platform3 As HScrollBar
     Friend WithEvents Platform1 As TrackBar
+    Friend WithEvents Platform3 As TrackBar
 End Class

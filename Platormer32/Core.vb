@@ -67,6 +67,7 @@
 
         tratarInput(dx, dy)
         calcularGravidade()
+        doAnimation() ' animação dos controles
     End Sub
 
     Private Sub verificarContatoParede()
