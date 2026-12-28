@@ -14,7 +14,7 @@ Public Class Form1
         Me.KeyPreview = True
         Me.DoubleBuffered = True
 
-        gameTimer.Interval = 16
+        gameTimer.Interval = 10 '16
         gameTimer.Start()
 
         Debug.WriteLine("Jogo carregado")
