@@ -1,9 +1,4 @@
-﻿Imports System.Collections.Generic
-Imports System.Diagnostics
-Imports System.Drawing
-Imports System.Windows.Forms
-
-Public Class Form1
+﻿Public Class Form1
     Private ReadOnly teclasPressionadas As New HashSet(Of Keys)()
     Private WithEvents gameTimer As New Timer()
 
