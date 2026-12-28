@@ -7,7 +7,7 @@ Public Class Form1
     Private ReadOnly teclasPressionadas As New HashSet(Of Keys)()
     Private WithEvents gameTimer As New Timer()
 
-    Private playerPos As Point = New Point(100, 100)
+    Private playerPos As Point = New Point(10, 240) 'Point(100, 100)
     Private Const velocidade As Integer = 5
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -16,6 +16,9 @@ Public Class Form1
 
         gameTimer.Interval = 10 '16
         gameTimer.Start()
+
+        Player.Left = playerPos.X
+        Player.Top = playerPos.Y
 
         Debug.WriteLine("Jogo carregado")
     End Sub
