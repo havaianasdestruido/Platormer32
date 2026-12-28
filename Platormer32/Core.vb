@@ -12,7 +12,7 @@
         If teclasPressionadas.Contains(Keys.Right) Then dx += 1
 
         If (teclasPressionadas.Contains(Keys.Space) OrElse teclasPressionadas.Contains(Keys.Up)) AndAlso noChao Then
-            velocidadeY = -12.0F
+            velocidadeY = -12.0F ' valor alto = pulo maior; valor baixo = pulo menor
             noChao = False
         End If
 
@@ -44,7 +44,7 @@
         Next
         playerPos.X = proximoX
 
-        ' 2. Movimento e colisão no eixo Y (se quiser só gravidade, remova este bloco)
+        ' 2. Movimento e colisão no eixo Y
         Dim proximoY As Integer = playerPos.Y + dy * velocidade
         Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
 
