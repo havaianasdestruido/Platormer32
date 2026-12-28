@@ -47,33 +47,4 @@ Public Class Form1
         loopPrincipal()
     End Sub
 
-    Public Sub tratarInput(dx As Integer, dy As Integer)
-        If dx = 0 AndAlso dy = 0 Then Exit Sub
-
-        'calcular colisão (Player e Floor)
-
-        If Player.Bounds.IntersectsWith(Floor.Bounds) Then
-            Debug.WriteLine("boop.")
-
-            If dy > 0 Then ' Movendo para baixo
-                playerPos.Y = Floor.Top - Player.Height
-            ElseIf dy < 0 Then ' Movendo para cima
-                playerPos.Y = Floor.Bottom
-            End If
-        End If
-
-        playerPos.X += dx * velocidade
-        playerPos.Y += dy * velocidade
-
-        'Button1.Location = playerPos
-        Player.Left = playerPos.X
-        Player.Top = playerPos.Y
-
-#If DEBUG Then
-        nerdisse()
-#End If
-        Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}")
-    End Sub
-
-
 End Class
