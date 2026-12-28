@@ -76,6 +76,9 @@
     <Compile Include="Animation\AnimMain.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Animation\ListLol.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Animation\TB2.vb">
       <SubType>Form</SubType>
     </Compile>
