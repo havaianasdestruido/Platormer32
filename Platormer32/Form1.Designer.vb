@@ -25,6 +25,10 @@ Partial Class Form1
         Me.Player = New System.Windows.Forms.Button()
         Me.Floor = New System.Windows.Forms.Button()
         Me.Wall = New System.Windows.Forms.Button()
+        Me.Platform2 = New System.Windows.Forms.CheckedListBox()
+        Me.Platform3 = New System.Windows.Forms.HScrollBar()
+        Me.Platform1 = New System.Windows.Forms.TrackBar()
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Player
@@ -47,28 +51,59 @@ Partial Class Form1
         '
         'Wall
         '
-        Me.Wall.Location = New System.Drawing.Point(363, 240)
+        Me.Wall.Location = New System.Drawing.Point(383, 240)
         Me.Wall.Name = "Wall"
-        Me.Wall.Size = New System.Drawing.Size(75, 169)
+        Me.Wall.Size = New System.Drawing.Size(36, 169)
         Me.Wall.TabIndex = 2
-        Me.Wall.Text = "Parede"
+        Me.Wall.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
         Me.Wall.UseVisualStyleBackColor = True
+        '
+        'Platform2
+        '
+        Me.Platform2.FormattingEnabled = True
+        Me.Platform2.Items.AddRange(New Object() {"Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Easter Egg"})
+        Me.Platform2.Location = New System.Drawing.Point(517, 12)
+        Me.Platform2.Name = "Platform2"
+        Me.Platform2.Size = New System.Drawing.Size(67, 184)
+        Me.Platform2.TabIndex = 3
+        '
+        'Platform3
+        '
+        Me.Platform3.Location = New System.Drawing.Point(552, 317)
+        Me.Platform3.Name = "Platform3"
+        Me.Platform3.Size = New System.Drawing.Size(236, 21)
+        Me.Platform3.TabIndex = 4
+        '
+        'Platform1
+        '
+        Me.Platform1.Location = New System.Drawing.Point(12, 293)
+        Me.Platform1.Name = "Platform1"
+        Me.Platform1.Size = New System.Drawing.Size(243, 45)
+        Me.Platform1.TabIndex = 5
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.Platform1)
+        Me.Controls.Add(Me.Platform3)
+        Me.Controls.Add(Me.Platform2)
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Floor)
         Me.Controls.Add(Me.Player)
         Me.Name = "Form1"
         Me.Text = "Form1"
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents Player As Button
     Friend WithEvents Floor As Button
     Friend WithEvents Wall As Button
+    Friend WithEvents Platform2 As CheckedListBox
+    Friend WithEvents Platform3 As HScrollBar
+    Friend WithEvents Platform1 As TrackBar
 End Class

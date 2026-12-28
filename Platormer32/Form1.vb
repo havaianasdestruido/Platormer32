@@ -15,6 +15,8 @@
         Player.Left = playerPos.X
         Player.Top = playerPos.Y
 
+        InicializarCenario()
+
         Debug.WriteLine("Jogo carregado")
     End Sub
 

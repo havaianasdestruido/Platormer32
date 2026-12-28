@@ -1,4 +1,4 @@
-﻿Partial Class Form1
+﻿Public Class Form1
     Private velocidadeY As Single = 0.0F
     Private velocidadeX As Single = 0.0F
     Private gravidade As Single = 0.8F
@@ -16,7 +16,28 @@
     Private framesBloqueioInputX As Integer = 0
     Private puloSegurado As Boolean = False
 
+    ' Listas de colisão do cenário
+    Private obstaculosCenario As New List(Of Control)()
+    Private paredesCenario As New List(Of Control)()
+
+    Private Sub InicializarCenario()
+        obstaculosCenario.Clear()
+        paredesCenario.Clear()
+
+        ' Todos os sólidos (chão, paredes e plataformas)
+        obstaculosCenario.AddRange({Floor, Wall, Platform1, Platform2, Platform3})
+
+        ' Objetos que permitem wall slide / wall jump
+        paredesCenario.AddRange({Wall, Platform1, Platform2, Platform3})
+    End Sub
+
+    'Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    'InicializarCenario()
+    'End Sub
+
     Public Sub loopPrincipal()
+        If obstaculosCenario.Count = 0 Then InicializarCenario()
+
         Dim dx As Integer = 0
         Dim dy As Integer = 0
 
@@ -49,9 +70,6 @@
     End Sub
 
     Private Sub verificarContatoParede()
-        ' Se tiver mais paredes no futuro, coloque-as em um array próprio de paredes
-        Dim paredes As Control() = {Wall}
-
         encostadoEsquerda = False
         encostadoDireita = False
 
@@ -61,19 +79,17 @@
         Dim probeEsquerda As New Rectangle(playerPos.X - 2, playerPos.Y + margemY, 2, alturaSonda)
         Dim probeDireita As New Rectangle(playerPos.X + Player.Width, playerPos.Y + margemY, 2, alturaSonda)
 
-        For Each parede In paredes
+        For Each parede In paredesCenario
+            If parede Is Nothing OrElse Not parede.Visible Then Continue For
             If probeEsquerda.IntersectsWith(parede.Bounds) Then encostadoEsquerda = True
             If probeDireita.IntersectsWith(parede.Bounds) Then encostadoDireita = True
         Next
     End Sub
 
     Public Sub tratarInput(dx As Integer, dy As Integer)
-        Dim obstaculos As Control() = {Floor, Wall}
-
         Dim passoX As Integer
         If framesBloqueioInputX > 0 Then
             framesBloqueioInputX -= 1
-            ' Mistura leve do controle do jogador após metade do bloqueio (opcional)
             If framesBloqueioInputX < framesBloqueioWallJump \ 2 AndAlso dx <> 0 Then
                 velocidadeX = (velocidadeX * 0.7F) + (dx * velocidade * 0.3F)
             End If
@@ -88,7 +104,8 @@
             Dim proximoX As Integer = playerPos.X + passoX
             Dim rectX As New Rectangle(proximoX, playerPos.Y, Player.Width, Player.Height)
 
-            For Each obs In obstaculos
+            For Each obs In obstaculosCenario
+                If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectX.IntersectsWith(obs.Bounds) Then
 #If DEBUG Then
                     Debug.WriteLine($"boop X em {obs.Name}.")
@@ -111,7 +128,8 @@
             Dim proximoY As Integer = playerPos.Y + dy * velocidade
             Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
 
-            For Each obs In obstaculos
+            For Each obs In obstaculosCenario
+                If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectY.IntersectsWith(obs.Bounds) Then
                     If dy > 0 Then
                         proximoY = obs.Top - Player.Height
@@ -134,8 +152,6 @@
     End Sub
 
     Private Sub calcularGravidade()
-        Dim obstaculos As Control() = {Floor, Wall}
-
         velocidadeY = Math.Min(velocidadeY + gravidade, gravidadeMaxima)
 
         Dim deslizandoNaParede As Boolean = (Not noChao) AndAlso velocidadeY > 0.0F AndAlso (encostadoEsquerda OrElse encostadoDireita)
@@ -149,7 +165,8 @@
 
         noChao = False
 
-        For Each obs In obstaculos
+        For Each obs In obstaculosCenario
+            If obs Is Nothing OrElse Not obs.Visible Then Continue For
             If rectY.IntersectsWith(obs.Bounds) Then
                 If passoY >= 0 Then
                     proximoY = obs.Top - Player.Height
