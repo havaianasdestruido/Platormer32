@@ -5,14 +5,16 @@
     Private ReadOnly gravidadeMaxima As Single = 18.0F
     Private ReadOnly velocidadeMaximaParede As Single = 3.5F
 
-    Private ReadOnly forcaPuloY As Single = -16.0F '-12.0F
+    Private ReadOnly forcaPuloY As Single = -16.0F
     Private ReadOnly forcaWallJumpX As Single = 8.0F
     Private ReadOnly forcaWallJumpY As Single = -11.5F
+    Private ReadOnly framesBloqueioWallJump As Integer = 10
 
     Private noChao As Boolean = False
     Private encostadoEsquerda As Boolean = False
     Private encostadoDireita As Boolean = False
     Private framesBloqueioInputX As Integer = 0
+    Private puloSegurado As Boolean = False
 
     Public Sub loopPrincipal()
         Dim dx As Integer = 0
@@ -23,22 +25,22 @@
 
         verificarContatoParede()
 
-        Dim querPular As Boolean = teclasPressionadas.Contains(Keys.Space) OrElse teclasPressionadas.Contains(Keys.Up)
+        Dim querPularAgora As Boolean = teclasPressionadas.Contains(Keys.Space) OrElse teclasPressionadas.Contains(Keys.Up)
+        Dim puloPressionadoNesteFrame As Boolean = querPularAgora AndAlso (Not puloSegurado)
+        puloSegurado = querPularAgora
 
-        If querPular Then
+        If puloPressionadoNesteFrame Then
             If noChao Then
                 velocidadeY = forcaPuloY
                 noChao = False
             ElseIf encostadoEsquerda Then
-                ' Empurra para a direita ao pular da parede à esquerda
                 velocidadeY = forcaWallJumpY
                 velocidadeX = forcaWallJumpX
-                framesBloqueioInputX = 28
+                framesBloqueioInputX = framesBloqueioWallJump
             ElseIf encostadoDireita Then
-                ' Empurra para a esquerda ao pular da parede à direita
                 velocidadeY = forcaWallJumpY
                 velocidadeX = -forcaWallJumpX
-                framesBloqueioInputX = 8
+                framesBloqueioInputX = framesBloqueioWallJump
             End If
         End If
 
@@ -47,17 +49,21 @@
     End Sub
 
     Private Sub verificarContatoParede()
-        Dim obstaculos As Control() = {Floor, Wall}
+        ' Se tiver mais paredes no futuro, coloque-as em um array próprio de paredes
+        Dim paredes As Control() = {Wall}
 
         encostadoEsquerda = False
         encostadoDireita = False
 
-        Dim probeEsquerda As New Rectangle(playerPos.X - 1, playerPos.Y + 2, 1, Math.Max(1, Player.Height - 4))
-        Dim probeDireita As New Rectangle(playerPos.X + Player.Width, playerPos.Y + 2, 1, Math.Max(1, Player.Height - 4))
+        Dim margemY As Integer = Math.Min(6, Player.Height \ 4)
+        Dim alturaSonda As Integer = Math.Max(1, Player.Height - margemY * 2)
 
-        For Each obs In obstaculos
-            If probeEsquerda.IntersectsWith(obs.Bounds) Then encostadoEsquerda = True
-            If probeDireita.IntersectsWith(obs.Bounds) Then encostadoDireita = True
+        Dim probeEsquerda As New Rectangle(playerPos.X - 2, playerPos.Y + margemY, 2, alturaSonda)
+        Dim probeDireita As New Rectangle(playerPos.X + Player.Width, playerPos.Y + margemY, 2, alturaSonda)
+
+        For Each parede In paredes
+            If probeEsquerda.IntersectsWith(parede.Bounds) Then encostadoEsquerda = True
+            If probeDireita.IntersectsWith(parede.Bounds) Then encostadoDireita = True
         Next
     End Sub
 
@@ -67,6 +73,10 @@
         Dim passoX As Integer
         If framesBloqueioInputX > 0 Then
             framesBloqueioInputX -= 1
+            ' Mistura leve do controle do jogador após metade do bloqueio (opcional)
+            If framesBloqueioInputX < framesBloqueioWallJump \ 2 AndAlso dx <> 0 Then
+                velocidadeX = (velocidadeX * 0.7F) + (dx * velocidade * 0.3F)
+            End If
             passoX = CInt(Math.Round(velocidadeX))
         Else
             velocidadeX = dx * velocidade
@@ -96,7 +106,7 @@
             playerPos.X = proximoX
         End If
 
-        ' 2. Mantido apenas se você ainda usar movimento vertical livre fora do chão
+        ' 2. Movimento vertical livre apenas no chão (se ainda usar)
         If dy <> 0 AndAlso noChao Then
             Dim proximoY As Integer = playerPos.Y + dy * velocidade
             Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
@@ -119,7 +129,7 @@
 
 #If DEBUG Then
         nerdisse()
-        Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}, L={encostadoEsquerda}, R={encostadoDireita}")
+        Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}, L={encostadoEsquerda}, R={encostadoDireita}, lock={framesBloqueioInputX}")
 #End If
     End Sub
 
@@ -128,7 +138,6 @@
 
         velocidadeY = Math.Min(velocidadeY + gravidade, gravidadeMaxima)
 
-        ' Wall slide: desacelera queda se estiver caindo encostado em parede
         Dim deslizandoNaParede As Boolean = (Not noChao) AndAlso velocidadeY > 0.0F AndAlso (encostadoEsquerda OrElse encostadoDireita)
         If deslizandoNaParede AndAlso velocidadeY > velocidadeMaximaParede Then
             velocidadeY = velocidadeMaximaParede
