@@ -110,14 +110,14 @@
     "ouch!",
     "hey, watch it!",
     "stop clicking me!",
-    "okay, that's enough.",
+    "okay," & Environment.NewLine & "that's enough.",
     "still here...",
     ":(",
-    "creeper, aww man!",
-    "why are you still clicking?",
-    "this is getting annoying.",
-    "do you want to play a clicker or a platformer?",
-    "m-mweow im a cute kemono furry"
+    "creeper," & Environment.NewLine & "aww man!",
+    "why are you" & Environment.NewLine & "still clicking?",
+    "this is" & Environment.NewLine & "getting annoying.",
+    "do you want" & Environment.NewLine & "to play a clicker" & Environment.NewLine & "or a platformer?",
+    "m-mweow im a" & Environment.NewLine & "cute" & Environment.NewLine & "kemono" & Environment.NewLine & "furry"
 }
     Private _labelClickIndex As Integer = 0
 
