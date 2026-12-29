@@ -18,6 +18,10 @@
         InicializarCenario()
 
         Debug.WriteLine("Jogo carregado")
+
+#If DEBUG Then
+        glassWindow() ' trasparencia do fundo
+#End If
     End Sub
 
     ' Captura setas mesmo com botões/controles no Form
