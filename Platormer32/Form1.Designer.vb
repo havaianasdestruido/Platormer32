@@ -65,7 +65,7 @@ Partial Class Form1
         Me.Platform2.Items.AddRange(New Object() {"Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "Easter Egg"})
         Me.Platform2.Location = New System.Drawing.Point(517, 12)
         Me.Platform2.Name = "Platform2"
-        Me.Platform2.Size = New System.Drawing.Size(67, 184)
+        Me.Platform2.Size = New System.Drawing.Size(68, 184)
         Me.Platform2.TabIndex = 3
         '
         'Platform1
