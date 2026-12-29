@@ -48,4 +48,9 @@
         loopPrincipal()
     End Sub
 
+    Private Sub Floor_Click(sender As Object, e As EventArgs) Handles Floor.Click
+#If DEBUG Then
+        Title.Show()
+#End If
+    End Sub
 End Class

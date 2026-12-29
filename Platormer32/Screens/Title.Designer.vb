@@ -22,6 +22,7 @@ Partial Class Title
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.Button3 = New System.Windows.Forms.Button()
@@ -29,6 +30,7 @@ Partial Class Title
         Me.Button4 = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Button6 = New System.Windows.Forms.Button()
+        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.SuspendLayout()
         '
         'Button1
@@ -46,7 +48,7 @@ Partial Class Title
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(30, 30)
         Me.Button2.TabIndex = 1
-        Me.Button2.Text = "Button2"
+        Me.Button2.Text = "Voyage"
         Me.Button2.UseVisualStyleBackColor = True
         '
         'Button3
@@ -55,18 +57,20 @@ Partial Class Title
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(30, 30)
         Me.Button3.TabIndex = 2
-        Me.Button3.Text = "Button3"
+        Me.Button3.Text = "GitHub"
         Me.Button3.UseVisualStyleBackColor = True
         '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Papyrus", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(175, 9)
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(113, 9)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(181, 76)
+        Me.Label1.Size = New System.Drawing.Size(302, 76)
         Me.Label1.TabIndex = 3
-        Me.Label1.Text = "Label1"
+        Me.Label1.Text = "Platformer32"
+        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Button4
         '
@@ -74,7 +78,7 @@ Partial Class Title
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(517, 23)
         Me.Button4.TabIndex = 4
-        Me.Button4.Text = "Button4"
+        Me.Button4.Text = "Play"
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button5
@@ -83,7 +87,7 @@ Partial Class Title
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(517, 23)
         Me.Button5.TabIndex = 5
-        Me.Button5.Text = "Button5"
+        Me.Button5.Text = "Levels"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button6
@@ -92,8 +96,12 @@ Partial Class Title
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(517, 23)
         Me.Button6.TabIndex = 6
-        Me.Button6.Text = "Button6"
+        Me.Button6.Text = "About"
         Me.Button6.UseVisualStyleBackColor = True
+        '
+        'Timer1
+        '
+        Me.Timer1.Interval = 10
         '
         'Title
         '
@@ -121,4 +129,5 @@ Partial Class Title
     Friend WithEvents Button4 As Button
     Friend WithEvents Button5 As Button
     Friend WithEvents Button6 As Button
+    Friend WithEvents Timer1 As Timer
 End Class
