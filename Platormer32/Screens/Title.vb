@@ -106,7 +106,7 @@
         _hoverFonts.Clear()
     End Sub
 
-    Private ReadOnly _labelClicks As String() = {
+    Private ReadOnly _labelClicks As String() = { ' funni
     "ouch!",
     "hey, watch it!",
     "stop clicking me!",
