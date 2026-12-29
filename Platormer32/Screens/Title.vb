@@ -3,9 +3,12 @@
     Private ReadOnly _baseLocations As New Dictionary(Of Button, Point)()
     Private ReadOnly _baseFonts As New Dictionary(Of Button, Font)()
     Private ReadOnly _hoverFonts As New Dictionary(Of Button, Font)()
-    Private ReadOnly _hoveredButtons As New HashSet(Of Button)()
+    Private ReadOnly _currentScales As New Dictionary(Of Button, Double)()
+    Private ReadOnly _targetScales As New Dictionary(Of Button, Double)()
 
-    Private Const HoverScale As Single = 1.1F
+    Private Const RestScale As Double = 1.0
+    Private Const HoverScale As Double = 1.1
+    Private Const Suavidade As Double = 0.15
 
     Private Sub Title_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Debug.Print("Title screen loaded")
@@ -16,49 +19,35 @@
 
         Dim buttons As Button() = {Button1, Button2, Button3, Button4, Button5, Button6}
         For Each btn As Button In buttons
+            btn.AutoSize = False
             _baseSizes(btn) = btn.Size
             _baseLocations(btn) = btn.Location
             _baseFonts(btn) = btn.Font
-            _hoverFonts(btn) = New Font(btn.Font.FontFamily, btn.Font.Size * HoverScale, btn.Font.Style)
+            _hoverFonts(btn) = New Font(btn.Font.FontFamily, CSng(btn.Font.Size * HoverScale), btn.Font.Style)
+            _currentScales(btn) = RestScale
+            _targetScales(btn) = RestScale
 
             AddHandler btn.MouseEnter, AddressOf HoverButton_MouseEnter
-            AddHandler btn.MouseLeave, AddressOf HoverButton_MouseLeave
         Next
     End Sub
 
     Private Sub HoverButton_MouseEnter(sender As Object, e As EventArgs)
         Dim btn = TryCast(sender, Button)
-        If btn Is Nothing OrElse _hoveredButtons.Contains(btn) Then Return
-
-        _hoveredButtons.Add(btn)
-
-        Dim baseSize = _baseSizes(btn)
-        Dim baseLoc = _baseLocations(btn)
-
-        Dim newWidth As Integer = CInt(baseSize.Width * HoverScale)
-        Dim newHeight As Integer = CInt(baseSize.Height * HoverScale)
-        Dim offsetX As Integer = (newWidth - baseSize.Width) \ 2
-        Dim offsetY As Integer = (newHeight - baseSize.Height) \ 2
-
-        btn.Size = New Size(newWidth, newHeight)
-        btn.Location = New Point(baseLoc.X - offsetX, baseLoc.Y - offsetY)
-        btn.Font = _hoverFonts(btn)
-    End Sub
-
-    Private Sub HoverButton_MouseLeave(sender As Object, e As EventArgs)
-        Dim btn = TryCast(sender, Button)
         If btn Is Nothing Then Return
 
-        ' Avoid resetting when the cursor is still inside the expanded button
-        If btn.ClientRectangle.Contains(btn.PointToClient(Cursor.Position)) Then Return
-
-        _hoveredButtons.Remove(btn)
-        btn.Size = _baseSizes(btn)
-        btn.Location = _baseLocations(btn)
-        btn.Font = _baseFonts(btn)
+        btn.BringToFront()
+        _targetScales(btn) = HoverScale
+        If Not ReferenceEquals(btn.Font, _hoverFonts(btn)) Then
+            btn.Font = _hoverFonts(btn)
+        End If
     End Sub
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+        UpdateRainbowLabel()
+        UpdateButtonScales()
+    End Sub
+
+    Private Sub UpdateRainbowLabel()
         Dim t As Double = Environment.TickCount * 0.002
 
         Dim r As Integer = ClampByte(CInt((Math.Sin(t) + 1.0) * 127.5))
@@ -66,6 +55,42 @@
         Dim b As Integer = ClampByte(CInt((Math.Sin(t + 4.1887902) + 1.0) * 127.5)) ' +4π/3
 
         Label1.ForeColor = Color.FromArgb(255, r, g, b)
+    End Sub
+
+    Private Sub UpdateButtonScales()
+        Dim cursorPos As Point = Cursor.Position
+
+        For Each btn As Button In _targetScales.Keys.ToList()
+            ' Authoritative hover check using screen bounds (avoids MouseLeave jitter)
+            Dim hovered As Boolean = btn.Visible AndAlso btn.Enabled AndAlso btn.RectangleToScreen(btn.ClientRectangle).Contains(cursorPos)
+            Dim alvo As Double = If(hovered, HoverScale, RestScale)
+            _targetScales(btn) = alvo
+
+            If Not hovered AndAlso Not ReferenceEquals(btn.Font, _baseFonts(btn)) Then
+                btn.Font = _baseFonts(btn)
+            End If
+
+            Dim atual As Double = _currentScales(btn)
+            atual += (alvo - atual) * Suavidade
+            If Math.Abs(alvo - atual) < 0.002 Then atual = alvo
+            _currentScales(btn) = atual
+
+            Dim baseSize As Size = _baseSizes(btn)
+            Dim baseLoc As Point = _baseLocations(btn)
+
+            ' Compute delta from base size so both axes stay symmetric
+            Dim deltaW As Integer = CInt(Math.Round((baseSize.Width * atual - baseSize.Width) / 2.0)) * 2
+            Dim deltaH As Integer = CInt(Math.Round((baseSize.Height * atual - baseSize.Height) / 2.0)) * 2
+
+            Dim newSize As New Size(baseSize.Width + deltaW, baseSize.Height + deltaH)
+            Dim newLoc As New Point(baseLoc.X - deltaW \ 2, baseLoc.Y - deltaH \ 2)
+
+            If btn.Bounds <> New Rectangle(newLoc, newSize) Then
+                btn.SuspendLayout()
+                btn.Bounds = New Rectangle(newLoc, newSize)
+                btn.ResumeLayout()
+            End If
+        Next
     End Sub
 
     Private Function ClampByte(value As Integer) As Integer
@@ -78,5 +103,10 @@
         For Each f As Font In _hoverFonts.Values
             f.Dispose()
         Next
+        _hoverFonts.Clear()
+    End Sub
+
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+
     End Sub
 End Class
