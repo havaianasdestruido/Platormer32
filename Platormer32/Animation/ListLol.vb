@@ -1,14 +1,15 @@
 ﻿Public Class Form1
     ' Sequência de animação: começa pequena (.), passa por -, cresce até @ e volta
     Private ReadOnly quadrosAscii As String() = {
-        ".",
+        "@",
+        "%",
+        "#",
+        "*",
+        "+",
+        "=",
         "-",
-        "--",
-        "=-",
-        "==-",
-        "~==-",
-        "#~==-",
-        "@#~==-"
+        ":",
+        "."
     }
 
     Private indiceQuadro As Integer = 0
