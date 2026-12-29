@@ -106,7 +106,25 @@
         _hoverFonts.Clear()
     End Sub
 
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+    Private ReadOnly _labelClicks As String() = {
+    "ouch!",
+    "hey, watch it!",
+    "stop clicking me!",
+    "okay, that's enough.",
+    "still here...",
+    ":(",
+    "creeper, aww man!",
+    "why are you still clicking?",
+    "this is getting annoying.",
+    "do you want to play a clicker or a platformer?",
+    "m-mweow im a cute kemono furry"
+}
+    Private _labelClickIndex As Integer = 0
 
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+        Label1.Text = _labelClicks(_labelClickIndex)
+
+        ' Advance and wrap around at the end (use Clamp/If instead if you want it to stop)
+        _labelClickIndex = (_labelClickIndex + 1) Mod _labelClicks.Length
     End Sub
 End Class
