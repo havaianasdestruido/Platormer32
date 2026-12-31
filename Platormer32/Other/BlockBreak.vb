@@ -36,6 +36,7 @@ Partial Public Class GameLevel
     End Class
 
     Private ReadOnly _fragmentos As New List(Of FragmentoBloco)()
+    Private ReadOnly _blocosParaQuebrar As New List(Of Control)()
     Private _overlayFragmentos As FragmentOverlay = Nothing
 
     ''' <summary>True quando o controle é um bloco quebrável (BackColor 255; 128; 0).</summary>
@@ -43,6 +44,39 @@ Partial Public Class GameLevel
         If ctrl Is Nothing Then Return False
         Return ctrl.BackColor.ToArgb() = CorBlocoQuebravel.ToArgb()
     End Function
+
+    ''' <summary>
+    ''' Adiciona automaticamente aos sólidos qualquer controle do form pintado
+    ''' com BackColor 255; 128; 0 (exceto o próprio player e a flag).
+    ''' </summary>
+    Protected Sub RegistrarBlocosQuebraveis()
+        For Each ctrl As Control In Me.Controls
+            If ctrl Is PlayerControl OrElse ctrl Is FlagControl Then Continue For
+            If EhBlocoQuebravel(ctrl) Then
+                ' Com UseVisualStyleBackColor=True o WinForms ignora BackColor ao pintar;
+                ' desliga para o laranja ficar visível no bloco quebrável.
+                Dim btn = TryCast(ctrl, Button)
+                If btn IsNot Nothing AndAlso btn.UseVisualStyleBackColor Then btn.UseVisualStyleBackColor = False
+                If Not obstaculosCenario.Contains(ctrl) Then obstaculosCenario.Add(ctrl)
+            End If
+        Next
+    End Sub
+
+    ''' <summary>Agenda a quebra para após o loop de colisão (evita modificar a coleção durante For Each).</summary>
+    Protected Sub AgendarQuebra(ctrl As Control)
+        If ctrl Is Nothing Then Return
+        If Not _blocosParaQuebrar.Contains(ctrl) Then _blocosParaQuebrar.Add(ctrl)
+    End Sub
+
+    ''' <summary>Executa as quebras agendadas.</summary>
+    Protected Sub ProcessarQuebras()
+        If _blocosParaQuebrar.Count = 0 Then Return
+        Dim lista As Control() = _blocosParaQuebrar.ToArray()
+        _blocosParaQuebrar.Clear()
+        For Each ctrl In lista
+            QuebrarBloco(ctrl)
+        Next
+    End Sub
 
     ''' <summary>Garante o overlay de desenho acima do fundo e abaixo dos controles de jogo.</summary>
     Private Sub GarantirOverlayFragmentos()

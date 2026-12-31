@@ -1,6 +1,6 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class Form4
-    Inherits System.Windows.Forms.Form
+    Inherits GameLevel
 
     'Form overrides dispose to clean up the component list.
     <System.Diagnostics.DebuggerNonUserCode()> _
@@ -40,7 +40,7 @@ Partial Class Form4
         'CheckBox1
         '
         Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Location = New System.Drawing.Point(738, 12)
+        Me.CheckBox1.Location = New System.Drawing.Point(782, 12)
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
         Me.CheckBox1.TabIndex = 20
@@ -76,9 +76,9 @@ Partial Class Form4
         '
         Me.Player.Location = New System.Drawing.Point(12, 12)
         Me.Player.Name = "Player"
-        Me.Player.Size = New System.Drawing.Size(75, 69)
+        Me.Player.Size = New System.Drawing.Size(35, 35)
         Me.Player.TabIndex = 14
-        Me.Player.Text = "Player"
+        Me.Player.Text = ":)"
         Me.Player.UseVisualStyleBackColor = True
         '
         'Button1

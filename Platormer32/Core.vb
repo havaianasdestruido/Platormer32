@@ -138,6 +138,7 @@ Public Class GameLevel
         End If
 
         InicializarCenario(solids, walls, animatedTrackBars, reversedConveyors)
+        RegistrarBlocosQuebraveis()
 
         gameTimer.Interval = 10
         gameTimer.Start()
@@ -318,6 +319,7 @@ Public Class GameLevel
 
         tratarInput(dx, dy)
         calcularGravidade()
+        ProcessarQuebras()
         doAnimation() ' animação dos controles
         AtualizarFragmentos()
         VerificarFlag()
@@ -466,7 +468,7 @@ Public Class GameLevel
                     Debug.WriteLine($"boop X em {obs.Name}.")
 #End If
                     If EhBlocoQuebravel(obs) Then
-                        QuebrarBloco(obs)
+                        AgendarQuebra(obs)
                         Continue For
                     End If
                     If passoX > 0 Then
@@ -491,7 +493,7 @@ Public Class GameLevel
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectY.IntersectsWith(obs.Bounds) Then
                     If EhBlocoQuebravel(obs) Then
-                        QuebrarBloco(obs)
+                        AgendarQuebra(obs)
                         Continue For
                     End If
                     If dy > 0 Then
@@ -533,7 +535,7 @@ Public Class GameLevel
             If obs Is Nothing OrElse Not obs.Visible Then Continue For
             If rectY.IntersectsWith(obs.Bounds) Then
                 If EhBlocoQuebravel(obs) Then
-                    QuebrarBloco(obs)
+                    AgendarQuebra(obs)
                     Continue For
                 End If
                 If passoY >= 0 Then
