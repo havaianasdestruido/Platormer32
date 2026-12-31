@@ -12,4 +12,8 @@
                    {Platform1},
                    New Point(10, 240))
     End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        MessageBox.Show("Hey! You might know me already, but I’m here to introduce myself as the most famous man on the internet. The main question though, what does a simple man like me do for a living?")
+    End Sub
 End Class
