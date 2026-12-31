@@ -91,10 +91,10 @@
     <Compile Include="DebuggingHelper.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.vb">
+    <Compile Include="Screens\Levels\Form1.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.vb">
+    <Compile Include="Screens\Levels\Form1.Designer.vb">
       <DependentUpon>Form1.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -117,6 +117,18 @@
     <Compile Include="Other\GlassWindow.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Screens\LevelSelector.Designer.vb">
+      <DependentUpon>LevelSelector.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Screens\LevelSelector.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Screens\Levels\Form2.Designer.vb">
+      <DependentUpon>Form2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Screens\Levels\Form2.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Screens\Title.Designer.vb">
       <DependentUpon>Title.vb</DependentUpon>
     </Compile>
@@ -125,7 +137,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Form1.resx">
+    <EmbeddedResource Include="Screens\Levels\Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
@@ -133,6 +145,12 @@
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Screens\LevelSelector.resx">
+      <DependentUpon>LevelSelector.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Screens\Levels\Form2.resx">
+      <DependentUpon>Form2.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Screens\Title.resx">
       <DependentUpon>Title.vb</DependentUpon>

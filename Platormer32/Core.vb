@@ -15,6 +15,8 @@
     Private encostadoDireita As Boolean = False
     Private framesBloqueioInputX As Integer = 0
     Private puloSegurado As Boolean = False
+    Private transicaoFaseEmAndamento As Boolean = False
+    Private delayTransicao As Timer
 
     ' Listas de colisão do cenário
     Private obstaculosCenario As New List(Of Control)()
@@ -36,6 +38,7 @@
     'End Sub
 
     Public Sub loopPrincipal()
+        If transicaoFaseEmAndamento Then Return
         If obstaculosCenario.Count = 0 Then InicializarCenario()
 
         Dim dx As Integer = 0
@@ -68,6 +71,41 @@
         tratarInput(dx, dy)
         calcularGravidade()
         doAnimation() ' animação dos controles
+        VerificarCheckBox1()
+    End Sub
+
+    Private Sub VerificarCheckBox1()
+        If transicaoFaseEmAndamento OrElse CheckBox1 Is Nothing OrElse Not CheckBox1.Visible Then Return
+
+        Dim rectPlayer As New Rectangle(playerPos.X, playerPos.Y, Player.Width, Player.Height)
+
+        If rectPlayer.IntersectsWith(CheckBox1.Bounds) Then
+            transicaoFaseEmAndamento = True
+            CheckBox1.Checked = True
+            CheckBox1.Refresh()
+
+            delayTransicao = New Timer() With {.Interval = 250}
+            AddHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            delayTransicao.Start()
+        End If
+    End Sub
+
+    Private Sub AbrirForm2EFecharForm1(sender As Object, e As EventArgs)
+        If delayTransicao IsNot Nothing Then
+            delayTransicao.Stop()
+            RemoveHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            delayTransicao.Dispose()
+            delayTransicao = Nothing
+        End If
+
+        If Me.InvokeRequired Then
+            Me.Invoke(Sub() AbrirForm2EFecharForm1(sender, e))
+            Return
+        End If
+
+        Dim f2 As New Form2()
+        f2.Show()
+        Me.Close()
     End Sub
 
     Private Sub verificarContatoParede()
@@ -183,5 +221,15 @@
 
         playerPos.Y = proximoY
         Player.Top = playerPos.Y
+    End Sub
+
+    Protected Overrides Sub OnFormClosing(e As FormClosingEventArgs)
+        If delayTransicao IsNot Nothing Then
+            delayTransicao.Stop()
+            RemoveHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            delayTransicao.Dispose()
+            delayTransicao = Nothing
+        End If
+        MyBase.OnFormClosing(e)
     End Sub
 End Class

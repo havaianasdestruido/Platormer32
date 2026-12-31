@@ -138,4 +138,11 @@
         Dim form1 As New Form1()
         form1.Show()
     End Sub
+
+    Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
+        Debug.Print("Starting lvl selector menu...")
+        Me.Hide()
+        Dim levelSelector As New LevelSelector()
+        levelSelector.Show()
+    End Sub
 End Class

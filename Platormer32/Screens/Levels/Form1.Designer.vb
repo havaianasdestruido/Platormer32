@@ -28,6 +28,7 @@ Partial Class Form1
         Me.Platform2 = New System.Windows.Forms.CheckedListBox()
         Me.Platform1 = New System.Windows.Forms.TrackBar()
         Me.Platform3 = New System.Windows.Forms.TrackBar()
+        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -84,11 +85,22 @@ Partial Class Form1
         Me.Platform3.Size = New System.Drawing.Size(243, 45)
         Me.Platform3.TabIndex = 6
         '
+        'CheckBox1
+        '
+        Me.CheckBox1.AutoSize = True
+        Me.CheckBox1.Location = New System.Drawing.Point(738, 12)
+        Me.CheckBox1.Name = "CheckBox1"
+        Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
+        Me.CheckBox1.TabIndex = 13
+        Me.CheckBox1.Text = "Flag"
+        Me.CheckBox1.UseVisualStyleBackColor = True
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.CheckBox1)
         Me.Controls.Add(Me.Platform3)
         Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Platform2)
@@ -110,4 +122,5 @@ Partial Class Form1
     Friend WithEvents Platform2 As CheckedListBox
     Friend WithEvents Platform1 As TrackBar
     Friend WithEvents Platform3 As TrackBar
+    Friend WithEvents CheckBox1 As CheckBox
 End Class
