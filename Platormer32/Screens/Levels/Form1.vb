@@ -26,7 +26,7 @@
     End Sub
 
     Private Sub Player_Click(sender As Object, e As EventArgs) Handles Player.Click
-
+        MessageBox.Show("Despite everything, it's still you...")
     End Sub
 
     Private Sub Platform2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Platform2.SelectedIndexChanged
