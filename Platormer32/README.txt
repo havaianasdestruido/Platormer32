@@ -6,6 +6,6 @@ Também adicionei um sistema de Flag, aonde o jogador "ganha" a fase quando toca 
 
 -----------
 
-Form1.vb é o código´principal de coisas de janela, etc.
+Form1.vb é o código principal de coisas de janela, etc.
 Core.vb é aonde processa input, física, etc.
 DebuggingHelper.vb é aonde tem funções de debug, como mostrar X/Y, etc.
