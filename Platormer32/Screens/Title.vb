@@ -14,7 +14,7 @@
         Debug.Print("Title screen loaded")
         Label1.ForeColor = Color.Black
 
-        Timer1.Interval = 20 ' ~50 FPS
+        Timer1.Interval = 50
         Timer1.Enabled = True
 
         Dim buttons As Button() = {Button1, Button2, Button3, Button4, Button5, Button6}
@@ -129,5 +129,13 @@
 
         ' Advance and wrap around at the end (use Clamp/If instead if you want it to stop)
         _labelClickIndex = (_labelClickIndex + 1) Mod _labelClicks.Length
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
+        ' close title and open form1 (first game level)
+        Debug.Print("Starting game...")
+        Me.Hide()
+        Dim form1 As New Form1()
+        form1.Show()
     End Sub
 End Class
