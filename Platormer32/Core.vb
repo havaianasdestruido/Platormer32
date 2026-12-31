@@ -4,7 +4,7 @@
 ''' physics, input and flag/level transitions are handled here so new levels
 ''' need minimal code.
 ''' </summary>
-Public MustInherit Class GameLevel
+Public Class GameLevel
     Inherits Form
 
 #Region "Physics tuning"

@@ -11,9 +11,9 @@
                    New Point(10, 240),
                    {Platform3})
 
-#If DEBUG Then
-        glassWindow() ' trasparencia do fundo
-#End If
+        '#If DEBUG Then
+        '        glassWindow() ' trasparencia do fundo
+        '#End If
     End Sub
 
     Private Sub Floor_Click(sender As Object, e As EventArgs) Handles Floor.Click
