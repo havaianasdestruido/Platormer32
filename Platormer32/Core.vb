@@ -20,6 +20,33 @@ Public Class GameLevel
     Protected ReadOnly forcaWallJumpY As Single = -11.5F
     Protected ReadOnly framesBloqueioWallJump As Integer = 10
 
+    ''' <summary>Quanto do momentum horizontal vira impulso vertical no pulo.</summary>
+    Protected ReadOnly fatorMomentumPulo As Single = 0.32F
+
+    ''' <summary>Aceleração horizontal ao acelerar (px/frame²) no chão e no ar.</summary>
+    Protected ReadOnly aceleracaoChao As Single = 1.4F
+    Protected ReadOnly aceleracaoAr As Single = 0.9F
+
+    ''' <summary>Frenagem/redirecionamento quando o input é oposto ao momentum.</summary>
+    Protected ReadOnly frenagemChao As Single = 2.0F
+    Protected ReadOnly frenagemAr As Single = 1.3F
+
+    ''' <summary>Retenção de velocidade quando NÃO há input (inércia / coasting).</summary>
+    Protected ReadOnly atritoChao As Single = 0.82F
+    Protected ReadOnly atritoAr As Single = 0.99F
+
+    ''' <summary>Cortes de altura do pulo ao soltar o botão.</summary>
+    Protected ReadOnly cortePulo As Single = 0.55F
+
+    ''' <summary>Frames de tolerância para pular após sair do chão (coyote time).</summary>
+    Private Const CoyoteFrames As Integer = 8
+
+    ''' <summary>Frames de buffer para pulo apertado antes de aterrissar.</summary>
+    Private Const BufferPuloFrames As Integer = 8
+
+    ''' <summary>Limite de velocidade horizontal do jogador.</summary>
+    Protected ReadOnly velocidadeMaximaX As Single = 18.0F
+
     Protected ReadOnly velocidade As Integer = 5
 
 #End Region
@@ -31,6 +58,8 @@ Public Class GameLevel
     Private encostadoDireita As Boolean = False
     Private framesBloqueioInputX As Integer = 0
     Private puloSegurado As Boolean = False
+    Private framesCoyote As Integer = 0
+    Private framesBufferPulo As Integer = 0
     Private transicaoFaseEmAndamento As Boolean = False
     Private delayTransicao As Timer
     Private inicializado As Boolean = False
@@ -241,18 +270,42 @@ Public Class GameLevel
         Dim puloPressionadoNesteFrame As Boolean = querPularAgora AndAlso (Not puloSegurado)
         puloSegurado = querPularAgora
 
-        If puloPressionadoNesteFrame Then
-            If noChao Then
-                velocidadeY = forcaPuloY
-                noChao = False
-            ElseIf encostadoEsquerda Then
+        If puloPressionadoNesteFrame Then framesBufferPulo = BufferPuloFrames
+        If framesBufferPulo > 0 Then framesBufferPulo -= 1
+
+        ' Variable jump height: soltar o botão durante a subida corta o pulo
+        If Not querPularAgora AndAlso velocidadeY < 0.0F Then
+            velocidadeY *= cortePulo
+        End If
+
+        ' Coyote time: ainda pode pular por alguns frames após deixar o chão
+        If noChao Then
+            framesCoyote = CoyoteFrames
+        ElseIf framesCoyote > 0 Then
+            framesCoyote -= 1
+        End If
+
+        Dim podePularDoChao As Boolean = (noChao OrElse framesCoyote > 0) AndAlso framesBufferPulo > 0
+
+        If podePularDoChao Then
+            ' O momentum horizontal da esteira vira impulso vertical no pulo
+            Dim impulsoMomentum As Single = Math.Abs(velocidadeX) * fatorMomentumPulo
+            velocidadeY = forcaPuloY - impulsoMomentum
+            noChao = False
+            StandingOn = Nothing
+            framesCoyote = 0
+            framesBufferPulo = 0
+        ElseIf puloPressionadoNesteFrame Then
+            If encostadoEsquerda Then
                 velocidadeY = forcaWallJumpY
                 velocidadeX = forcaWallJumpX
                 framesBloqueioInputX = framesBloqueioWallJump
+                framesBufferPulo = 0
             ElseIf encostadoDireita Then
                 velocidadeY = forcaWallJumpY
                 velocidadeX = -forcaWallJumpX
                 framesBloqueioInputX = framesBloqueioWallJump
+                framesBufferPulo = 0
             End If
         End If
 
@@ -330,11 +383,40 @@ Public Class GameLevel
             If framesBloqueioInputX < framesBloqueioWallJump \ 2 AndAlso dx <> 0 Then
                 velocidadeX = (velocidadeX * 0.7F) + (dx * velocidade * 0.3F)
             End If
-            passoX = CInt(Math.Round(velocidadeX))
         Else
-            velocidadeX = dx * velocidade
-            passoX = dx * velocidade
+            ' Alvo: input do jogador; a esteira acelera o momentum separadamente (TB.vb)
+            Dim alvoX As Single = dx * velocidade
+            Dim naEsteira As Boolean = (noChao AndAlso StandingOn IsNot Nothing AndAlso Math.Abs(VelocidadeEsteira(StandingOn)) > 0.0F)
+
+            If alvoX <> 0.0F Then
+                ' Input sempre tem prioridade: acelera ou freia/redireciona com taxa própria
+                Dim taxa As Single
+                If Math.Sign(velocidadeX) <> 0 AndAlso Math.Sign(velocidadeX) <> Math.Sign(alvoX) Then
+                    ' Trocar de direção / frear: responsivo tanto no chão quanto no ar
+                    taxa = If(noChao, frenagemChao, frenagemAr)
+                ElseIf Math.Abs(velocidadeX) <= Math.Abs(alvoX) Then
+                    taxa = If(noChao, aceleracaoChao, aceleracaoAr)
+                Else
+                    ' Já está mais rápido que o alvo no mesmo sentido: preserva momentum
+                    ' (na esteira mantém a velocidade da esteira; no ar só perde um pouco)
+                    taxa = If(noChao, 0.0F, 0.15F)
+                End If
+
+                If velocidadeX < alvoX Then
+                    velocidadeX = Math.Min(alvoX, velocidadeX + taxa)
+                ElseIf velocidadeX > alvoX Then
+                    velocidadeX = Math.Max(alvoX, velocidadeX - taxa)
+                End If
+            ElseIf Not naEsteira Then
+                ' Sem input: inércia / coasting (no ar quase não perde velocidade)
+                velocidadeX *= If(noChao, atritoChao, atritoAr)
+                If Math.Abs(velocidadeX) < 0.05F Then velocidadeX = 0.0F
+            End If
+
+            velocidadeX = Math.Max(-velocidadeMaximaX, Math.Min(velocidadeMaximaX, velocidadeX))
         End If
+
+        passoX = CInt(Math.Round(velocidadeX))
 
         ' 1. Movimento e colisão no eixo X
         If passoX <> 0 Then
