@@ -145,4 +145,8 @@
         Dim levelSelector As New LevelSelector()
         levelSelector.Show()
     End Sub
+
+    Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
+        MessageBox.Show("Thanks for playing!" & Environment.NewLine & "This game was made by: " & Environment.NewLine & "PatoFlamejanteTV")
+    End Sub
 End Class

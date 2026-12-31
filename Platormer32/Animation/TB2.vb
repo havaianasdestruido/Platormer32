@@ -1,8 +1,8 @@
 ﻿Partial Public Class GameLevel
     ''' <summary>
-    ''' Animates a TrackBar using the player's position relative to the bar's left edge.
+    ''' Kept for compatibility; moving platforms are now driven by MoverPlataformaTrackBar.
     ''' </summary>
     Protected Sub AnimarTrackBarRelativo(tb As TrackBar, player As Control)
-        AnimarTrackBar(tb, player, useRelativeX:=True)
+        MoverPlataformaTrackBar(tb)
     End Sub
 End Class

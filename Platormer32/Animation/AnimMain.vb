@@ -1,11 +1,11 @@
 ﻿Partial Public Class GameLevel
     ''' <summary>
-    ''' Runs the animations for every TrackBar registered by the level.
+    ''' Runs the moving-platform animation for every registered TrackBar.
     ''' Levels can override this to add level-specific animations.
     ''' </summary>
     Public Overridable Sub doAnimation()
         For Each tb In RegisteredTrackBars()
-            AnimarTrackBar(tb, PlayerControl, useRelativeX:=IsRelativeTrackBar(tb))
+            MoverPlataformaTrackBar(tb)
         Next
     End Sub
 End Class

@@ -56,8 +56,8 @@ Public Class GameLevel
     ''' <summary>TrackBars animated when the player touches them.</summary>
     Private ReadOnly trackBarsAnimados As New List(Of TrackBar)()
 
-    ''' <summary>TrackBars whose animation target is relative to the bar's Left edge.</summary>
-    Private ReadOnly trackBarsRelativos As New HashSet(Of TrackBar)()
+    ''' <summary>The solid the player is currently standing on (set by gravity collision).</summary>
+    Protected Property StandingOn As Control
 
     ''' <summary>Factory for the next level; Nothing means the flag is disabled.</summary>
     Private proximaFaseFactory As Func(Of Form)
@@ -79,8 +79,7 @@ Public Class GameLevel
                              Optional solids As IEnumerable(Of Control) = Nothing,
                              Optional walls As IEnumerable(Of Control) = Nothing,
                              Optional animatedTrackBars As IEnumerable(Of TrackBar) = Nothing,
-                             Optional startPos As Point = Nothing,
-                             Optional relativeTrackBars As IEnumerable(Of TrackBar) = Nothing)
+                             Optional startPos As Point = Nothing)
         Me.KeyPreview = True
         Me.DoubleBuffered = True
 
@@ -94,7 +93,7 @@ Public Class GameLevel
             PlayerControl.Top = playerPos.Y
         End If
 
-        InicializarCenario(solids, walls, animatedTrackBars, relativeTrackBars)
+        InicializarCenario(solids, walls, animatedTrackBars)
 
         gameTimer.Interval = 10
         gameTimer.Start()
@@ -121,11 +120,6 @@ Public Class GameLevel
         Return trackBarsAnimados
     End Function
 
-    ''' <summary>Whether a TrackBar animates from the player's position relative to its left edge.</summary>
-    Protected Function IsRelativeTrackBar(tb As TrackBar) As Boolean
-        Return trackBarsRelativos.Contains(tb)
-    End Function
-
     Protected Overridable Function GetFlagControl() As CheckBox
         Return Nothing
     End Function
@@ -150,12 +144,10 @@ Public Class GameLevel
 
     Private Sub InicializarCenario(solids As IEnumerable(Of Control),
                                    walls As IEnumerable(Of Control),
-                                   animatedTrackBars As IEnumerable(Of TrackBar),
-                                   Optional relativeTrackBars As IEnumerable(Of TrackBar) = Nothing)
+                                   animatedTrackBars As IEnumerable(Of TrackBar))
         obstaculosCenario.Clear()
         paredesCenario.Clear()
         trackBarsAnimados.Clear()
-        trackBarsRelativos.Clear()
 
         If solids IsNot Nothing Then
             For Each ctrl In solids
@@ -175,17 +167,14 @@ Public Class GameLevel
 
         If animatedTrackBars IsNot Nothing Then
             For Each tb In animatedTrackBars
-                If tb IsNot Nothing AndAlso Not trackBarsAnimados.Contains(tb) Then
-                    trackBarsAnimados.Add(tb)
+                If tb IsNot Nothing Then
+                    If Not trackBarsAnimados.Contains(tb) Then trackBarsAnimados.Add(tb)
+                    ' Moving TrackBars are platforms: always solid so the player can stand on them.
+                    If Not obstaculosCenario.Contains(tb) Then obstaculosCenario.Add(tb)
                 End If
             Next
         End If
 
-        If relativeTrackBars IsNot Nothing Then
-            For Each tb In relativeTrackBars
-                If tb IsNot Nothing Then trackBarsRelativos.Add(tb)
-            Next
-        End If
     End Sub
 
 #End Region
@@ -223,7 +212,7 @@ Public Class GameLevel
     Public Sub loopPrincipal()
         If Not inicializado OrElse transicaoFaseEmAndamento Then Return
         If PlayerControl Is Nothing Then Return
-        If obstaculosCenario.Count = 0 Then InicializarCenario(GetSolids(), GetWallSolids(), GetAnimatedTrackBars(), Nothing)
+        If obstaculosCenario.Count = 0 Then InicializarCenario(GetSolids(), GetWallSolids(), GetAnimatedTrackBars())
 
         Dim dx As Integer = 0
         Dim dy As Integer = 0
@@ -397,6 +386,7 @@ Public Class GameLevel
         Dim rectY As New Rectangle(playerPos.X, proximoY, PlayerControl.Width, PlayerControl.Height)
 
         noChao = False
+        StandingOn = Nothing
 
         For Each obs In obstaculosCenario
             If obs Is Nothing OrElse Not obs.Visible Then Continue For
@@ -405,6 +395,7 @@ Public Class GameLevel
                     proximoY = obs.Top - PlayerControl.Height
                     velocidadeY = 0.0F
                     noChao = True
+                    StandingOn = obs
                 Else
                     proximoY = obs.Bottom
                     velocidadeY = 0.0F

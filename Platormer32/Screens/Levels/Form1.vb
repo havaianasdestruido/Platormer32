@@ -8,8 +8,7 @@
                    {Floor, Wall, Platform1, Platform2, Platform3},
                    {Wall, Platform1, Platform2, Platform3},
                    {Platform1, Platform3},
-                   New Point(10, 240),
-                   {Platform3})
+                   New Point(10, 240))
 
         '#If DEBUG Then
         '        glassWindow() ' trasparencia do fundo
