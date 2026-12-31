@@ -34,7 +34,7 @@ Partial Class Form2
         '
         'Platform1
         '
-        Me.Platform1.Location = New System.Drawing.Point(12, 293)
+        Me.Platform1.Location = New System.Drawing.Point(12, 297)
         Me.Platform1.Maximum = 3
         Me.Platform1.Name = "Platform1"
         Me.Platform1.Size = New System.Drawing.Size(354, 45)
@@ -42,7 +42,7 @@ Partial Class Form2
         '
         'Wall
         '
-        Me.Wall.Location = New System.Drawing.Point(383, 240)
+        Me.Wall.Location = New System.Drawing.Point(412, 240)
         Me.Wall.Name = "Wall"
         Me.Wall.Size = New System.Drawing.Size(36, 169)
         Me.Wall.TabIndex = 9
@@ -70,7 +70,7 @@ Partial Class Form2
         'CheckBox1
         '
         Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Location = New System.Drawing.Point(738, 12)
+        Me.CheckBox1.Location = New System.Drawing.Point(738, 38)
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
         Me.CheckBox1.TabIndex = 12
@@ -86,7 +86,6 @@ Partial Class Form2
         Me.PictureBox1.Size = New System.Drawing.Size(800, 450)
         Me.PictureBox1.TabIndex = 13
         Me.PictureBox1.TabStop = False
-        Me.PictureBox1.Visible = True
         '
         'Form2
         '
@@ -98,8 +97,6 @@ Partial Class Form2
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Floor)
         Me.Controls.Add(Me.Player)
-        ' Adicionado por último: o designer do VS desenha o último Add no fundo.
-        ' Em runtime, SendToBack() no Load garante a mesma ordem.
         Me.Controls.Add(Me.PictureBox1)
         Me.Name = "Form2"
         Me.Text = "Form2"
