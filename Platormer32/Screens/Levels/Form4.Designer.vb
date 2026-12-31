@@ -146,9 +146,9 @@ Partial Class Form4
         '
         'Button7
         '
-        Me.Button7.Location = New System.Drawing.Point(872, 12)
+        Me.Button7.Location = New System.Drawing.Point(901, 12)
         Me.Button7.Name = "Button7"
-        Me.Button7.Size = New System.Drawing.Size(597, 45)
+        Me.Button7.Size = New System.Drawing.Size(568, 45)
         Me.Button7.TabIndex = 27
         Me.Button7.Text = "CEILING"
         Me.Button7.UseVisualStyleBackColor = True
