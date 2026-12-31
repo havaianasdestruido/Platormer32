@@ -15,10 +15,6 @@ Jogo de plataforma aonde todos os sprites são controles Win32
 - [ ] SFX
 - [ ] Tradução pra English :united-state:
 
-## TODOs
-
-- Arrumar o Player atravessar alguns botões do Form4.
-
 ## Movimentação
 
 Pro jogo ficar completo, ele vai ter que ter pelo menos metade das coisas aqui listadas.
