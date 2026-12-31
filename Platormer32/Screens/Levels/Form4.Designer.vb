@@ -39,6 +39,8 @@ Partial Class Form4
         Me.Button10 = New System.Windows.Forms.Button()
         Me.Button11 = New System.Windows.Forms.Button()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Button12 = New System.Windows.Forms.Button()
+        Me.Button13 = New System.Windows.Forms.Button()
         CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -155,7 +157,7 @@ Partial Class Form4
         '
         Me.Button8.Location = New System.Drawing.Point(1230, 176)
         Me.Button8.Name = "Button8"
-        Me.Button8.Size = New System.Drawing.Size(36, 224)
+        Me.Button8.Size = New System.Drawing.Size(36, 211)
         Me.Button8.TabIndex = 28
         Me.Button8.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
         Me.Button8.UseVisualStyleBackColor = True
@@ -197,11 +199,35 @@ Partial Class Form4
         Me.PictureBox1.TabIndex = 32
         Me.PictureBox1.TabStop = False
         '
+        'Button12
+        '
+        Me.Button12.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button12.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Button12.Location = New System.Drawing.Point(901, 91)
+        Me.Button12.Name = "Button12"
+        Me.Button12.Size = New System.Drawing.Size(40, 40)
+        Me.Button12.TabIndex = 33
+        Me.Button12.Text = "BRI" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CK"
+        Me.Button12.UseVisualStyleBackColor = False
+        '
+        'Button13
+        '
+        Me.Button13.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(0, Byte), Integer))
+        Me.Button13.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Button13.Location = New System.Drawing.Point(1302, 176)
+        Me.Button13.Name = "Button13"
+        Me.Button13.Size = New System.Drawing.Size(40, 40)
+        Me.Button13.TabIndex = 34
+        Me.Button13.Text = "BRI" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CK"
+        Me.Button13.UseVisualStyleBackColor = False
+        '
         'Form4
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1540, 450)
+        Me.Controls.Add(Me.Button13)
+        Me.Controls.Add(Me.Button12)
         Me.Controls.Add(Me.Button11)
         Me.Controls.Add(Me.Button10)
         Me.Controls.Add(Me.Button9)
@@ -246,4 +272,6 @@ Partial Class Form4
     Friend WithEvents Button10 As Button
     Friend WithEvents Button11 As Button
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Button12 As Button
+    Friend WithEvents Button13 As Button
 End Class
