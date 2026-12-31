@@ -1,0 +1,174 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class Form4
+    Inherits System.Windows.Forms.Form
+
+    'Form overrides dispose to clean up the component list.
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Protected Overrides Sub Dispose(ByVal disposing As Boolean)
+        Try
+            If disposing AndAlso components IsNot Nothing Then
+                components.Dispose()
+            End If
+        Finally
+            MyBase.Dispose(disposing)
+        End Try
+    End Sub
+
+    'Required by the Windows Form Designer
+    Private components As System.ComponentModel.IContainer
+
+    'NOTE: The following procedure is required by the Windows Form Designer
+    'It can be modified using the Windows Form Designer.  
+    'Do not modify it using the code editor.
+    <System.Diagnostics.DebuggerStepThrough()> _
+    Private Sub InitializeComponent()
+        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.Platform3 = New System.Windows.Forms.TrackBar()
+        Me.Platform1 = New System.Windows.Forms.TrackBar()
+        Me.Wall = New System.Windows.Forms.Button()
+        Me.Player = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
+        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Button5 = New System.Windows.Forms.Button()
+        Me.Button6 = New System.Windows.Forms.Button()
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'CheckBox1
+        '
+        Me.CheckBox1.AutoSize = True
+        Me.CheckBox1.Location = New System.Drawing.Point(738, 12)
+        Me.CheckBox1.Name = "CheckBox1"
+        Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
+        Me.CheckBox1.TabIndex = 20
+        Me.CheckBox1.Text = "Flag"
+        Me.CheckBox1.UseVisualStyleBackColor = True
+        '
+        'Platform3
+        '
+        Me.Platform3.Location = New System.Drawing.Point(261, 242)
+        Me.Platform3.Maximum = 50
+        Me.Platform3.Name = "Platform3"
+        Me.Platform3.Size = New System.Drawing.Size(243, 45)
+        Me.Platform3.TabIndex = 19
+        '
+        'Platform1
+        '
+        Me.Platform1.Location = New System.Drawing.Point(12, 87)
+        Me.Platform1.Maximum = 50
+        Me.Platform1.Name = "Platform1"
+        Me.Platform1.Size = New System.Drawing.Size(243, 45)
+        Me.Platform1.TabIndex = 18
+        '
+        'Wall
+        '
+        Me.Wall.Location = New System.Drawing.Point(261, 87)
+        Me.Wall.Name = "Wall"
+        Me.Wall.Size = New System.Drawing.Size(226, 45)
+        Me.Wall.TabIndex = 16
+        Me.Wall.Text = "W  A  L  L"
+        Me.Wall.UseVisualStyleBackColor = True
+        '
+        'Player
+        '
+        Me.Player.Location = New System.Drawing.Point(12, 12)
+        Me.Player.Name = "Player"
+        Me.Player.Size = New System.Drawing.Size(75, 69)
+        Me.Player.TabIndex = 14
+        Me.Player.Text = "Player"
+        Me.Player.UseVisualStyleBackColor = True
+        '
+        'Button1
+        '
+        Me.Button1.Location = New System.Drawing.Point(619, 12)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(36, 224)
+        Me.Button1.TabIndex = 21
+        Me.Button1.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Button2
+        '
+        Me.Button2.Location = New System.Drawing.Point(535, 242)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(120, 33)
+        Me.Button2.TabIndex = 22
+        Me.Button2.Text = "Guess what"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
+        'Button3
+        '
+        Me.Button3.Location = New System.Drawing.Point(12, 138)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(131, 300)
+        Me.Button3.TabIndex = 23
+        Me.Button3.Text = "It might look" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "like weird, but" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "guess what?" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "I'm a wall too!"
+        Me.Button3.UseVisualStyleBackColor = True
+        '
+        'Button4
+        '
+        Me.Button4.Location = New System.Drawing.Point(149, 393)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(792, 45)
+        Me.Button4.TabIndex = 24
+        Me.Button4.Text = "W  A  L  L"
+        Me.Button4.UseVisualStyleBackColor = True
+        '
+        'Button5
+        '
+        Me.Button5.Location = New System.Drawing.Point(782, 242)
+        Me.Button5.Name = "Button5"
+        Me.Button5.Size = New System.Drawing.Size(159, 145)
+        Me.Button5.TabIndex = 25
+        Me.Button5.Text = "Concrete"
+        Me.Button5.UseVisualStyleBackColor = True
+        '
+        'Button6
+        '
+        Me.Button6.Location = New System.Drawing.Point(782, 91)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(56, 145)
+        Me.Button6.TabIndex = 26
+        Me.Button6.Text = "Little" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "brick" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "wall"
+        Me.Button6.UseVisualStyleBackColor = True
+        '
+        'Form4
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1540, 450)
+        Me.Controls.Add(Me.Button6)
+        Me.Controls.Add(Me.Button5)
+        Me.Controls.Add(Me.Button4)
+        Me.Controls.Add(Me.Button3)
+        Me.Controls.Add(Me.Button2)
+        Me.Controls.Add(Me.Button1)
+        Me.Controls.Add(Me.CheckBox1)
+        Me.Controls.Add(Me.Platform3)
+        Me.Controls.Add(Me.Platform1)
+        Me.Controls.Add(Me.Wall)
+        Me.Controls.Add(Me.Player)
+        Me.Name = "Form4"
+        Me.Text = "Form4"
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+        Me.PerformLayout()
+
+    End Sub
+
+    Friend WithEvents CheckBox1 As CheckBox
+    Friend WithEvents Platform3 As TrackBar
+    Friend WithEvents Platform1 As TrackBar
+    Friend WithEvents Wall As Button
+    Friend WithEvents Player As Button
+    Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button3 As Button
+    Friend WithEvents Button4 As Button
+    Friend WithEvents Button5 As Button
+    Friend WithEvents Button6 As Button
+End Class
