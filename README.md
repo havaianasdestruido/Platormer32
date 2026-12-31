@@ -19,8 +19,6 @@ Jogo de plataforma aonde todos os sprites são controles Win32
 
 Pro jogo ficar completo, ele vai ter que ter pelo menos metade das coisas aqui listadas.
 
-> Nota: todos os sprites são controles Win32 retangulares (AABB, sem rotação) com gravidade vertical fixa — não tem mão, perna, nem corpo pra animar. Foram removidos os itens que exigem geometria inclinada, rotação/flip/roll, pêndulos/tethers, movimento 360°, gravidade invertida, agarrar/escalar/vault em borda ou poste, chute/ombro/pé, ou equipamento vestível (capa, jetpack, paraglider). Só ficou o que dá pra fazer com posição, tamanho, velocidade, estado, timer ou outro controle spawnado.
-
 Core Ground Movement
 
 1. Standard Walk/Run: Basic horizontal movement with responsive acceleration and deceleration.
@@ -100,3 +98,10 @@ Gadgets, Abilities & Creative Mechanics
 54. Ice / Platform Creation: Spawning a temporary solid block beneath the player's feet in mid-air.
 55. Shrink / Size Shift: Becoming tiny to fit through cracks and jump higher relative to body size.
 56. Shadow / Decoy Swap: Throwing a marker forward and teleporting to its location.
+
+# AI Disclosure
+Partes do código foram feitas com ajuda de IA: o opencode ajudou a
+generalizar o código das fases e em ajustes de gameplay, e o Muse
+fez correções via pull request, o Level 5 e o sistema de save. O level
+design das outras fases, os ghosts dos fundos e as piadas nos botões são
+meus. O ImgBot otimizou as imagens dos ghosts.
