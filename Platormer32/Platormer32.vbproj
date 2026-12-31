@@ -194,6 +194,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="README.txt" />
+    <None Include="Resources\ghost3.png" />
     <None Include="Resources\ghost2.png" />
     <None Include="Resources\ghost1.png" />
   </ItemGroup>
