@@ -6,8 +6,10 @@
                    CheckBox1,
                    Nothing,
                    {Platform1, Platform3, Wall,
-                    Button1, Button2, Button3, Button4, Button5, Button6},
-                   {Wall, Button1, Button3, Button4, Button5, Button6},
+                    Button1, Button2, Button3, Button4, Button5, Button6,
+                    Button7, Button8, Button9, Button10, Button11},
+                   {Wall, Button1, Button3, Button4, Button5, Button6,
+                    Button7, Button8, Button9, Button10},
                    {Platform1, Platform3},
                    New Point(12, 12))
     End Sub
