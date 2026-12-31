@@ -42,6 +42,6 @@
     End Sub
 
     Private Sub CheckBox1_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox1.CheckedChanged
-        MessageBox.Show("Hope you liked my level design!")
+        'MessageBox.Show("Hope you liked my level design!")
     End Sub
 End Class
