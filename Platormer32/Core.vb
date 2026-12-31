@@ -1,14 +1,30 @@
-﻿Public Class Form1
+﻿''' <summary>
+''' Base class shared by every platformer level form.
+''' A level supplies its controls through SetupLevel (or the Get* overrides);
+''' physics, input and flag/level transitions are handled here so new levels
+''' need minimal code.
+''' </summary>
+Public MustInherit Class GameLevel
+    Inherits Form
+
+#Region "Physics tuning"
+
     Private velocidadeY As Single = 0.0F
     Private velocidadeX As Single = 0.0F
-    Private gravidade As Single = 0.8F
-    Private ReadOnly gravidadeMaxima As Single = 18.0F
-    Private ReadOnly velocidadeMaximaParede As Single = 3.5F
+    Protected ReadOnly gravidade As Single = 0.8F
+    Protected ReadOnly gravidadeMaxima As Single = 18.0F
+    Protected ReadOnly velocidadeMaximaParede As Single = 3.5F
 
-    Private ReadOnly forcaPuloY As Single = -16.0F
-    Private ReadOnly forcaWallJumpX As Single = 8.0F
-    Private ReadOnly forcaWallJumpY As Single = -11.5F
-    Private ReadOnly framesBloqueioWallJump As Integer = 10
+    Protected ReadOnly forcaPuloY As Single = -16.0F
+    Protected ReadOnly forcaWallJumpX As Single = 8.0F
+    Protected ReadOnly forcaWallJumpY As Single = -11.5F
+    Protected ReadOnly framesBloqueioWallJump As Integer = 10
+
+    Protected ReadOnly velocidade As Integer = 5
+
+#End Region
+
+#Region "State"
 
     Private noChao As Boolean = False
     Private encostadoEsquerda As Boolean = False
@@ -17,29 +33,197 @@
     Private puloSegurado As Boolean = False
     Private transicaoFaseEmAndamento As Boolean = False
     Private delayTransicao As Timer
+    Private inicializado As Boolean = False
 
-    ' Listas de colisão do cenário
-    Private obstaculosCenario As New List(Of Control)()
-    Private paredesCenario As New List(Of Control)()
+    Protected ReadOnly teclasPressionadas As New HashSet(Of Keys)()
+    Private WithEvents gameTimer As New Timer()
 
-    Private Sub InicializarCenario()
-        obstaculosCenario.Clear()
-        paredesCenario.Clear()
+    ''' <summary>Player position in form coordinates, kept in sync with PlayerControl.</summary>
+    Protected playerPos As Point = New Point(10, 240)
 
-        ' Todos os sólidos (chão, paredes e plataformas)
-        obstaculosCenario.AddRange({Floor, Wall, Platform1, Platform2, Platform3})
+    ''' <summary>The movable player control (concrete levels assign this in SetupLevel).</summary>
+    Protected Property PlayerControl As Control
 
-        ' Objetos que permitem wall slide / wall jump
-        paredesCenario.AddRange({Wall, Platform1, Platform2, Platform3})
+    ''' <summary>The flag/checkpoint control that advances to the next level (optional).</summary>
+    Protected Property FlagControl As CheckBox
+
+    ''' <summary>All solid controls (floors, walls, platforms).</summary>
+    Private ReadOnly obstaculosCenario As New List(Of Control)()
+
+    ''' <summary>Solids that allow wall slide / wall jump.</summary>
+    Private ReadOnly paredesCenario As New List(Of Control)()
+
+    ''' <summary>TrackBars animated when the player touches them.</summary>
+    Private ReadOnly trackBarsAnimados As New List(Of TrackBar)()
+
+    ''' <summary>TrackBars whose animation target is relative to the bar's Left edge.</summary>
+    Private ReadOnly trackBarsRelativos As New HashSet(Of TrackBar)()
+
+    ''' <summary>Factory for the next level; Nothing means the flag is disabled.</summary>
+    Private proximaFaseFactory As Func(Of Form)
+
+    ''' <summary>Delay in ms between touching the flag and switching levels.</summary>
+    Private ReadOnly _delayTransicaoMs As Integer = 250
+
+#End Region
+
+#Region "Level setup"
+
+    ''' <summary>
+    ''' Called once by each level's Load handler. Registers the level's controls and
+    ''' starts the game loop. Arguments may be Nothing where a level has no such control.
+    ''' </summary>
+    Protected Sub SetupLevel(player As Control,
+                             flag As CheckBox,
+                             proximaFase As Func(Of Form),
+                             Optional solids As IEnumerable(Of Control) = Nothing,
+                             Optional walls As IEnumerable(Of Control) = Nothing,
+                             Optional animatedTrackBars As IEnumerable(Of TrackBar) = Nothing,
+                             Optional startPos As Point = Nothing,
+                             Optional relativeTrackBars As IEnumerable(Of TrackBar) = Nothing)
+        Me.KeyPreview = True
+        Me.DoubleBuffered = True
+
+        PlayerControl = player
+        FlagControl = flag
+        proximaFaseFactory = proximaFase
+
+        If startPos <> Point.Empty Then playerPos = startPos
+        If PlayerControl IsNot Nothing Then
+            PlayerControl.Left = playerPos.X
+            PlayerControl.Top = playerPos.Y
+        End If
+
+        InicializarCenario(solids, walls, animatedTrackBars, relativeTrackBars)
+
+        gameTimer.Interval = 10
+        gameTimer.Start()
+
+        inicializado = True
+        Debug.WriteLine("Level loaded: " & Me.Name)
     End Sub
 
-    'Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-    'InicializarCenario()
-    'End Sub
+    ''' <summary>Override to supply controls by name without listing every one at the call site.</summary>
+    Protected Overridable Function GetSolids() As IEnumerable(Of Control)
+        Return Nothing
+    End Function
+
+    Protected Overridable Function GetWallSolids() As IEnumerable(Of Control)
+        Return Nothing
+    End Function
+
+    Protected Overridable Function GetAnimatedTrackBars() As IEnumerable(Of TrackBar)
+        Return Nothing
+    End Function
+
+    ''' <summary>Returns the registered animated TrackBars for the animation helper.</summary>
+    Protected Function RegisteredTrackBars() As IEnumerable(Of TrackBar)
+        Return trackBarsAnimados
+    End Function
+
+    ''' <summary>Whether a TrackBar animates from the player's position relative to its left edge.</summary>
+    Protected Function IsRelativeTrackBar(tb As TrackBar) As Boolean
+        Return trackBarsRelativos.Contains(tb)
+    End Function
+
+    Protected Overridable Function GetFlagControl() As CheckBox
+        Return Nothing
+    End Function
+
+    Protected Overridable Function GetPlayerControl() As Control
+        Return Nothing
+    End Function
+
+    Protected Overridable Function CreateNextLevel() As Form
+        Return Nothing
+    End Function
+
+    ''' <summary>Convenience overload: discovers controls via the overridable Get* methods.</summary>
+    Protected Sub SetupLevel()
+        SetupLevel(GetPlayerControl(),
+                   GetFlagControl(),
+                   AddressOf CreateNextLevel,
+                   GetSolids(),
+                   GetWallSolids(),
+                   GetAnimatedTrackBars())
+    End Sub
+
+    Private Sub InicializarCenario(solids As IEnumerable(Of Control),
+                                   walls As IEnumerable(Of Control),
+                                   animatedTrackBars As IEnumerable(Of TrackBar),
+                                   Optional relativeTrackBars As IEnumerable(Of TrackBar) = Nothing)
+        obstaculosCenario.Clear()
+        paredesCenario.Clear()
+        trackBarsAnimados.Clear()
+        trackBarsRelativos.Clear()
+
+        If solids IsNot Nothing Then
+            For Each ctrl In solids
+                If ctrl IsNot Nothing AndAlso Not obstaculosCenario.Contains(ctrl) Then
+                    obstaculosCenario.Add(ctrl)
+                End If
+            Next
+        End If
+
+        If walls IsNot Nothing Then
+            For Each ctrl In walls
+                If ctrl IsNot Nothing AndAlso Not paredesCenario.Contains(ctrl) Then
+                    paredesCenario.Add(ctrl)
+                End If
+            Next
+        End If
+
+        If animatedTrackBars IsNot Nothing Then
+            For Each tb In animatedTrackBars
+                If tb IsNot Nothing AndAlso Not trackBarsAnimados.Contains(tb) Then
+                    trackBarsAnimados.Add(tb)
+                End If
+            Next
+        End If
+
+        If relativeTrackBars IsNot Nothing Then
+            For Each tb In relativeTrackBars
+                If tb IsNot Nothing Then trackBarsRelativos.Add(tb)
+            Next
+        End If
+    End Sub
+
+#End Region
+
+#Region "Input"
+
+    ' Captura setas mesmo com botões/controles no Form
+    Protected Overrides Function ProcessCmdKey(ByRef msg As Message, keyData As Keys) As Boolean
+        Dim key As Keys = keyData And Keys.KeyCode
+
+        If key = Keys.Left OrElse key = Keys.Right OrElse key = Keys.Up OrElse key = Keys.Down Then
+            teclasPressionadas.Add(key)
+            Return True ' Impede o WinForms de mudar foco com as setas
+        End If
+
+        Return MyBase.ProcessCmdKey(msg, keyData)
+    End Function
+
+    Private Sub Form_KeyUp(sender As Object, e As KeyEventArgs) Handles MyBase.KeyUp
+        teclasPressionadas.Remove(e.KeyCode)
+    End Sub
+
+    Private Sub Form_Deactivate(sender As Object, e As EventArgs) Handles MyBase.Deactivate
+        teclasPressionadas.Clear()
+    End Sub
+
+    Private Sub gameTimer_Tick(sender As Object, e As EventArgs) Handles gameTimer.Tick
+        loopPrincipal()
+    End Sub
+
+#End Region
+
+#Region "Game loop"
 
     Public Sub loopPrincipal()
-        If transicaoFaseEmAndamento Then Return
-        If obstaculosCenario.Count = 0 Then InicializarCenario()
+        If Not inicializado OrElse transicaoFaseEmAndamento Then Return
+        If PlayerControl Is Nothing Then Return
+        If obstaculosCenario.Count = 0 Then InicializarCenario(GetSolids(), GetWallSolids(), GetAnimatedTrackBars(), Nothing)
 
         Dim dx As Integer = 0
         Dim dy As Integer = 0
@@ -71,52 +255,62 @@
         tratarInput(dx, dy)
         calcularGravidade()
         doAnimation() ' animação dos controles
-        VerificarCheckBox1()
+        VerificarFlag()
     End Sub
 
-    Private Sub VerificarCheckBox1()
-        If transicaoFaseEmAndamento OrElse CheckBox1 Is Nothing OrElse Not CheckBox1.Visible Then Return
+    Private Sub VerificarFlag()
+        If transicaoFaseEmAndamento OrElse FlagControl Is Nothing OrElse Not FlagControl.Visible Then Return
 
-        Dim rectPlayer As New Rectangle(playerPos.X, playerPos.Y, Player.Width, Player.Height)
+        Dim rectPlayer As New Rectangle(playerPos.X, playerPos.Y, PlayerControl.Width, PlayerControl.Height)
 
-        If rectPlayer.IntersectsWith(CheckBox1.Bounds) Then
+        If rectPlayer.IntersectsWith(FlagControl.Bounds) Then
             transicaoFaseEmAndamento = True
-            CheckBox1.Checked = True
-            CheckBox1.Refresh()
+            FlagControl.Checked = True
+            FlagControl.Refresh()
 
-            delayTransicao = New Timer() With {.Interval = 250}
-            AddHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            delayTransicao = New Timer() With {.Interval = _delayTransicaoMs}
+            AddHandler delayTransicao.Tick, AddressOf AvancarFase
             delayTransicao.Start()
         End If
     End Sub
 
-    Private Sub AbrirForm2EFecharForm1(sender As Object, e As EventArgs)
+    Private Sub AvancarFase(sender As Object, e As EventArgs)
         If delayTransicao IsNot Nothing Then
             delayTransicao.Stop()
-            RemoveHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            RemoveHandler delayTransicao.Tick, AddressOf AvancarFase
             delayTransicao.Dispose()
             delayTransicao = Nothing
         End If
 
         If Me.InvokeRequired Then
-            Me.Invoke(Sub() AbrirForm2EFecharForm1(sender, e))
+            Me.Invoke(Sub() AvancarFase(sender, e))
             Return
         End If
 
-        Dim f2 As New Form2()
-        f2.Show()
-        Me.Close()
+        gameTimer.Stop()
+
+        If proximaFaseFactory IsNot Nothing Then
+            Dim proximaFase As Form = proximaFaseFactory()
+            If proximaFase IsNot Nothing Then
+                proximaFase.Show()
+                Me.Close()
+                Return
+            End If
+        End If
+
+        ' Sem próxima fase configurada: permanece na fase atual.
+        transicaoFaseEmAndamento = False
     End Sub
 
     Private Sub verificarContatoParede()
         encostadoEsquerda = False
         encostadoDireita = False
 
-        Dim margemY As Integer = Math.Min(6, Player.Height \ 4)
-        Dim alturaSonda As Integer = Math.Max(1, Player.Height - margemY * 2)
+        Dim margemY As Integer = Math.Min(6, PlayerControl.Height \ 4)
+        Dim alturaSonda As Integer = Math.Max(1, PlayerControl.Height - margemY * 2)
 
         Dim probeEsquerda As New Rectangle(playerPos.X - 2, playerPos.Y + margemY, 2, alturaSonda)
-        Dim probeDireita As New Rectangle(playerPos.X + Player.Width, playerPos.Y + margemY, 2, alturaSonda)
+        Dim probeDireita As New Rectangle(playerPos.X + PlayerControl.Width, playerPos.Y + margemY, 2, alturaSonda)
 
         For Each parede In paredesCenario
             If parede Is Nothing OrElse Not parede.Visible Then Continue For
@@ -141,7 +335,7 @@
         ' 1. Movimento e colisão no eixo X
         If passoX <> 0 Then
             Dim proximoX As Integer = playerPos.X + passoX
-            Dim rectX As New Rectangle(proximoX, playerPos.Y, Player.Width, Player.Height)
+            Dim rectX As New Rectangle(proximoX, playerPos.Y, PlayerControl.Width, PlayerControl.Height)
 
             For Each obs In obstaculosCenario
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
@@ -150,7 +344,7 @@
                     Debug.WriteLine($"boop X em {obs.Name}.")
 #End If
                     If passoX > 0 Then
-                        proximoX = obs.Left - Player.Width
+                        proximoX = obs.Left - PlayerControl.Width
                     Else
                         proximoX = obs.Right
                     End If
@@ -165,13 +359,13 @@
         ' 2. Movimento vertical livre apenas no chão (se ainda usar)
         If dy <> 0 AndAlso noChao Then
             Dim proximoY As Integer = playerPos.Y + dy * velocidade
-            Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
+            Dim rectY As New Rectangle(playerPos.X, proximoY, PlayerControl.Width, PlayerControl.Height)
 
             For Each obs In obstaculosCenario
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectY.IntersectsWith(obs.Bounds) Then
                     If dy > 0 Then
-                        proximoY = obs.Top - Player.Height
+                        proximoY = obs.Top - PlayerControl.Height
                     Else
                         proximoY = obs.Bottom
                     End If
@@ -181,8 +375,8 @@
             playerPos.Y = proximoY
         End If
 
-        Player.Left = playerPos.X
-        Player.Top = playerPos.Y
+        PlayerControl.Left = playerPos.X
+        PlayerControl.Top = playerPos.Y
 
 #If DEBUG Then
         nerdisse()
@@ -200,7 +394,7 @@
 
         Dim passoY As Integer = CInt(Math.Ceiling(velocidadeY))
         Dim proximoY As Integer = playerPos.Y + passoY
-        Dim rectY As New Rectangle(playerPos.X, proximoY, Player.Width, Player.Height)
+        Dim rectY As New Rectangle(playerPos.X, proximoY, PlayerControl.Width, PlayerControl.Height)
 
         noChao = False
 
@@ -208,7 +402,7 @@
             If obs Is Nothing OrElse Not obs.Visible Then Continue For
             If rectY.IntersectsWith(obs.Bounds) Then
                 If passoY >= 0 Then
-                    proximoY = obs.Top - Player.Height
+                    proximoY = obs.Top - PlayerControl.Height
                     velocidadeY = 0.0F
                     noChao = True
                 Else
@@ -220,16 +414,23 @@
         Next
 
         playerPos.Y = proximoY
-        Player.Top = playerPos.Y
+        PlayerControl.Top = playerPos.Y
     End Sub
 
+#End Region
+
+#Region "Cleanup"
+
     Protected Overrides Sub OnFormClosing(e As FormClosingEventArgs)
+        gameTimer.Stop()
         If delayTransicao IsNot Nothing Then
             delayTransicao.Stop()
-            RemoveHandler delayTransicao.Tick, AddressOf AbrirForm2EFecharForm1
+            RemoveHandler delayTransicao.Tick, AddressOf AvancarFase
             delayTransicao.Dispose()
             delayTransicao = Nothing
         End If
         MyBase.OnFormClosing(e)
     End Sub
+
+#End Region
 End Class

@@ -1,4 +1,4 @@
-﻿Public Class Form1
+﻿Partial Public Class GameLevel
     Public Sub glassWindow()
         ' makes the background of the form transparent
         ' by using a specifc color and setting it as the transparency key

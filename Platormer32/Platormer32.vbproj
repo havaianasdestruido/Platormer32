@@ -137,6 +137,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Core.resx">
+      <DependentUpon>Core.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Screens\Levels\Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>
     </EmbeddedResource>
