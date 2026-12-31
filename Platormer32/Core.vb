@@ -53,11 +53,18 @@ Public Class GameLevel
     ''' <summary>Solids that allow wall slide / wall jump.</summary>
     Private ReadOnly paredesCenario As New List(Of Control)()
 
-    ''' <summary>TrackBars animated when the player touches them.</summary>
+    ''' <summary>TrackBars acting as conveyor belts (fixed in place, carry the player on top).</summary>
     Private ReadOnly trackBarsAnimados As New List(Of TrackBar)()
 
     ''' <summary>The solid the player is currently standing on (set by gravity collision).</summary>
     Protected Property StandingOn As Control
+
+    ''' <summary>TrackBars whose conveyor pushes the player to the left instead of the right.</summary>
+    Private ReadOnly _conveyoresInvertidos As New HashSet(Of TrackBar)()
+
+    Protected Function IsConveyorReversed(tb As TrackBar) As Boolean
+        Return _conveyoresInvertidos.Contains(tb)
+    End Function
 
     ''' <summary>Factory for the next level; Nothing means the flag is disabled.</summary>
     Private proximaFaseFactory As Func(Of Form)
@@ -79,7 +86,8 @@ Public Class GameLevel
                              Optional solids As IEnumerable(Of Control) = Nothing,
                              Optional walls As IEnumerable(Of Control) = Nothing,
                              Optional animatedTrackBars As IEnumerable(Of TrackBar) = Nothing,
-                             Optional startPos As Point = Nothing)
+                             Optional startPos As Point = Nothing,
+                             Optional reversedConveyors As IEnumerable(Of TrackBar) = Nothing)
         Me.KeyPreview = True
         Me.DoubleBuffered = True
 
@@ -93,7 +101,7 @@ Public Class GameLevel
             PlayerControl.Top = playerPos.Y
         End If
 
-        InicializarCenario(solids, walls, animatedTrackBars)
+        InicializarCenario(solids, walls, animatedTrackBars, reversedConveyors)
 
         gameTimer.Interval = 10
         gameTimer.Start()
@@ -144,10 +152,12 @@ Public Class GameLevel
 
     Private Sub InicializarCenario(solids As IEnumerable(Of Control),
                                    walls As IEnumerable(Of Control),
-                                   animatedTrackBars As IEnumerable(Of TrackBar))
+                                   animatedTrackBars As IEnumerable(Of TrackBar),
+                                   Optional reversedConveyors As IEnumerable(Of TrackBar) = Nothing)
         obstaculosCenario.Clear()
         paredesCenario.Clear()
         trackBarsAnimados.Clear()
+        _conveyoresInvertidos.Clear()
 
         If solids IsNot Nothing Then
             For Each ctrl In solids
@@ -169,12 +179,17 @@ Public Class GameLevel
             For Each tb In animatedTrackBars
                 If tb IsNot Nothing Then
                     If Not trackBarsAnimados.Contains(tb) Then trackBarsAnimados.Add(tb)
-                    ' Moving TrackBars are platforms: always solid so the player can stand on them.
+                    ' Conveyor TrackBars are platforms: always solid so the player can stand on them.
                     If Not obstaculosCenario.Contains(tb) Then obstaculosCenario.Add(tb)
                 End If
             Next
         End If
 
+        If reversedConveyors IsNot Nothing Then
+            For Each tb In reversedConveyors
+                If tb IsNot Nothing Then _conveyoresInvertidos.Add(tb)
+            Next
+        End If
     End Sub
 
 #End Region
