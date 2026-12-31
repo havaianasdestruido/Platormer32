@@ -498,11 +498,11 @@ Public Class GameLevel
 
         PlayerControl.Left = playerPos.X
         PlayerControl.Top = playerPos.Y
-
-#If DEBUG Then
-        nerdisse()
-        Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}, L={encostadoEsquerda}, R={encostadoDireita}, lock={framesBloqueioInputX}")
-#End If
+        'not needed anymore
+        '#If DEBUG Then
+        'nerdisse()
+        'Debug.WriteLine($"Input tratado -> X={playerPos.X}, Y={playerPos.Y}, L={encostadoEsquerda}, R={encostadoDireita}, lock={framesBloqueioInputX}")
+        '#End If
     End Sub
 
     Private Sub calcularGravidade()
