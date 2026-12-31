@@ -37,7 +37,7 @@ Partial Class Form3
         'CheckBox1
         '
         Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Location = New System.Drawing.Point(983, 12)
+        Me.CheckBox1.Location = New System.Drawing.Point(984, 51)
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
         Me.CheckBox1.TabIndex = 20
@@ -106,8 +106,6 @@ Partial Class Form3
         Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Player)
-        ' Adicionado por último: o designer do VS desenha o último Add no fundo.
-        ' Em runtime, SendToBack() no Load garante a mesma ordem.
         Me.Controls.Add(Me.PictureBox1)
         Me.Name = "Form3"
         Me.Text = "Form3"
