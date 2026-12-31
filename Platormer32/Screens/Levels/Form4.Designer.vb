@@ -189,11 +189,11 @@ Partial Class Form4
         '
         'PictureBox1
         '
-        Me.PictureBox1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.PictureBox1.Image = Global.Platormer32.My.Resources.Resources.ghost3
-        Me.PictureBox1.Location = New System.Drawing.Point(0, 0)
+        Me.PictureBox1.Location = New System.Drawing.Point(0, -22)
         Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(1540, 450)
+        Me.PictureBox1.Size = New System.Drawing.Size(1549, 474)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PictureBox1.TabIndex = 32
         Me.PictureBox1.TabStop = False
         '
@@ -202,7 +202,6 @@ Partial Class Form4
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1540, 450)
-        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Button11)
         Me.Controls.Add(Me.Button10)
         Me.Controls.Add(Me.Button9)
@@ -219,6 +218,7 @@ Partial Class Form4
         Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Player)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Name = "Form4"
         Me.Text = "Form4"
         CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
