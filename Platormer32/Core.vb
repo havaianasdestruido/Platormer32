@@ -319,6 +319,7 @@ Public Class GameLevel
         tratarInput(dx, dy)
         calcularGravidade()
         doAnimation() ' animação dos controles
+        AtualizarFragmentos()
         VerificarFlag()
         VerificarQuedaForaDoMapa()
     End Sub
@@ -464,6 +465,10 @@ Public Class GameLevel
 #If DEBUG Then
                     Debug.WriteLine($"boop X em {obs.Name}.")
 #End If
+                    If EhBlocoQuebravel(obs) Then
+                        QuebrarBloco(obs)
+                        Continue For
+                    End If
                     If passoX > 0 Then
                         proximoX = obs.Left - PlayerControl.Width
                     Else
@@ -485,6 +490,10 @@ Public Class GameLevel
             For Each obs In obstaculosCenario
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectY.IntersectsWith(obs.Bounds) Then
+                    If EhBlocoQuebravel(obs) Then
+                        QuebrarBloco(obs)
+                        Continue For
+                    End If
                     If dy > 0 Then
                         proximoY = obs.Top - PlayerControl.Height
                     Else
@@ -523,6 +532,10 @@ Public Class GameLevel
         For Each obs In obstaculosCenario
             If obs Is Nothing OrElse Not obs.Visible Then Continue For
             If rectY.IntersectsWith(obs.Bounds) Then
+                If EhBlocoQuebravel(obs) Then
+                    QuebrarBloco(obs)
+                    Continue For
+                End If
                 If passoY >= 0 Then
                     proximoY = obs.Top - PlayerControl.Height
                     velocidadeY = 0.0F
