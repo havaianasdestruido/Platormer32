@@ -7,19 +7,18 @@
         MessageBox.Show("Currently I haven't added this level to the game. Yet.", ":(", MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
 
-
-    Private Sub Tutorial_Click(sender As Object, e As EventArgs) Handles Tutorial.Click
+    ''' <summary>Abre um nível a partir do menu, escondendo o seletor.</summary>
+    Private Sub AbrirNivel(nivel As Form)
         Me.Hide()
-        Dim form1 As New Form1()
-        form1.Show()
+        nivel.Show()
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        imAshamedThatIAddedTooManyLevels()
+    Private Sub Tutorial_Click(sender As Object, e As EventArgs) Handles Tutorial.Click
+        AbrirNivel(New Form1()) ' Tutorial
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        imAshamedThatIAddedTooManyLevels()
+        AbrirNivel(New Form2()) ' Level 1
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
@@ -27,6 +26,10 @@
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+        AbrirNivel(New Form3()) ' Level 3
+    End Sub
+
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
         imAshamedThatIAddedTooManyLevels()
     End Sub
 

@@ -7,7 +7,7 @@
         ' i luv this little helper
         SetupLevel(Player,
                    CheckBox1,
-                   Nothing, ' próxima fase: defina aqui quando Form3 existir, ex: Function() New Form3()
+                   Function() New Form3(),
                    {Floor, Wall, Platform1},
                    {Wall, Platform1},
                    {Platform1},
