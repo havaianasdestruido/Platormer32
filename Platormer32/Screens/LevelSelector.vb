@@ -30,7 +30,7 @@
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        imAshamedThatIAddedTooManyLevels()
+        AbrirNivel(New Form4()) ' Level 4
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click

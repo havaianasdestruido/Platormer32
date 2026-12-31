@@ -6,7 +6,7 @@
 
         SetupLevel(Player,
                    CheckBox1,
-                   Nothing, ' próxima fase: defina aqui quando Form4 existir, ex: Function() New Form4()
+                   Function() New Form4(),
                    {Platform1, TrackBar1, Wall, Button1},
                    {Platform1, TrackBar1, Wall, Button1},
                    {Platform1, TrackBar1},
