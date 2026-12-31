@@ -101,6 +101,13 @@ Public Class GameLevel
     ''' <summary>Delay in ms between touching the flag and switching levels.</summary>
     Private ReadOnly _delayTransicaoMs As Integer = 250
 
+    ''' <summary>Y abaixo do qual o jogador é considerado fora do mapa e o nível reinicia.</summary>
+    Protected Overridable ReadOnly Property LimiteQueda As Integer
+        Get
+            Return Me.ClientSize.Height + 100
+        End Get
+    End Property
+
 #End Region
 
 #Region "Level setup"
@@ -313,6 +320,34 @@ Public Class GameLevel
         calcularGravidade()
         doAnimation() ' animação dos controles
         VerificarFlag()
+        VerificarQuedaForaDoMapa()
+    End Sub
+
+    ''' <summary>Se o jogador cair para baixo do mapa, reinicia o nível atual.</summary>
+    Private Sub VerificarQuedaForaDoMapa()
+        If transicaoFaseEmAndamento Then Return
+        If playerPos.Y > LimiteQueda Then
+            transicaoFaseEmAndamento = True
+            ReiniciarNivel()
+        End If
+    End Sub
+
+    ''' <summary>Abre uma nova instância deste mesmo formulário e fecha a atual.</summary>
+    Private Sub ReiniciarNivel()
+        If Me.InvokeRequired Then
+            Me.Invoke(Sub() ReiniciarNivel())
+            Return
+        End If
+
+        gameTimer.Stop()
+
+        Dim novoNivel As Form = TryCast(Activator.CreateInstance(Me.GetType()), Form)
+        If novoNivel IsNot Nothing Then
+            novoNivel.Show()
+            Me.Close()
+        Else
+            transicaoFaseEmAndamento = False
+        End If
     End Sub
 
     Private Sub VerificarFlag()
