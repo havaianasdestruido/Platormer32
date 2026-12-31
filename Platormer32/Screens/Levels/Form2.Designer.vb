@@ -33,14 +33,14 @@ Partial Class Form2
         'Platform1
         '
         Me.Platform1.Location = New System.Drawing.Point(12, 293)
-        Me.Platform1.Maximum = 50
+        Me.Platform1.Maximum = 3
         Me.Platform1.Name = "Platform1"
-        Me.Platform1.Size = New System.Drawing.Size(243, 45)
+        Me.Platform1.Size = New System.Drawing.Size(354, 45)
         Me.Platform1.TabIndex = 11
         '
         'Wall
         '
-        Me.Wall.Location = New System.Drawing.Point(383, 169)
+        Me.Wall.Location = New System.Drawing.Point(383, 240)
         Me.Wall.Name = "Wall"
         Me.Wall.Size = New System.Drawing.Size(36, 169)
         Me.Wall.TabIndex = 9
