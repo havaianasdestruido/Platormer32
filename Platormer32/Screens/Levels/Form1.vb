@@ -20,4 +20,28 @@
         Title.Show()
 #End If
     End Sub
+
+    Private Sub Wall_Click(sender As Object, e As EventArgs) Handles Wall.Click
+        MessageBox.Show("Punching walls hurts my hands.. Your cursor pointer must have Hulk hands!")
+    End Sub
+
+    Private Sub Player_Click(sender As Object, e As EventArgs) Handles Player.Click
+
+    End Sub
+
+    Private Sub Platform2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Platform2.SelectedIndexChanged
+
+    End Sub
+
+    Private Sub Platform1_Scroll(sender As Object, e As EventArgs) Handles Platform1.Scroll
+
+    End Sub
+
+    Private Sub Platform3_Scroll(sender As Object, e As EventArgs) Handles Platform3.Scroll
+
+    End Sub
+
+    Private Sub CheckBox1_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox1.CheckedChanged
+        MessageBox.Show("Hope you liked my level design!")
+    End Sub
 End Class
