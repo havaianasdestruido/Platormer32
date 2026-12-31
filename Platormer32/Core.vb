@@ -464,9 +464,9 @@ Public Class GameLevel
             For Each obs In obstaculosCenario
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectX.IntersectsWith(obs.Bounds) Then
-#If DEBUG Then
-                    Debug.WriteLine($"boop X em {obs.Name}.")
-#End If
+                    '#If DEBUG Then
+                    'Debug.WriteLine($"boop X em {obs.Name}.")
+                    '#End If
                     If EhBlocoQuebravel(obs) Then
                         AgendarQuebra(obs)
                         Continue For
