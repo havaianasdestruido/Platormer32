@@ -9,9 +9,5 @@
                    {Wall, Platform1},
                    {Platform1},
                    New Point(10, 240))
-
-#If DEBUG Then
-        glassWindow() ' trasparencia do fundo
-#End If
     End Sub
 End Class
