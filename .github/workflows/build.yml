@@ -1,0 +1,29 @@
+name: Build
+
+# Compila o jogo no Windows a cada push na master e a cada pull request,
+# pra saber na hora se algum commit/PR quebrou a build.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild (Visual Studio)
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build (Release)
+        run: msbuild Platormer32.sln /p:Configuration=Release /p:Platform="Any CPU" /m
+
+      - name: Upload do executável
+        uses: actions/upload-artifact@v4
+        with:
+          name: Platormer32-Release
+          path: Platormer32/bin/Release/
+          if-no-files-found: error
