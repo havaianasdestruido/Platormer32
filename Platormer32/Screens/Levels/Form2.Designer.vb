@@ -86,20 +86,21 @@ Partial Class Form2
         Me.PictureBox1.Size = New System.Drawing.Size(800, 450)
         Me.PictureBox1.TabIndex = 13
         Me.PictureBox1.TabStop = False
-        Me.PictureBox1.Visible = False
+        Me.PictureBox1.Visible = True
         '
         'Form2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
-        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.CheckBox1)
         Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Floor)
         Me.Controls.Add(Me.Player)
-        Me.PictureBox1.SendToBack()
+        ' Adicionado por último: o designer do VS desenha o último Add no fundo.
+        ' Em runtime, SendToBack() no Load garante a mesma ordem.
+        Me.Controls.Add(Me.PictureBox1)
         Me.Name = "Form2"
         Me.Text = "Form2"
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
