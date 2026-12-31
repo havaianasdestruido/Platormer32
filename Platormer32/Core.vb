@@ -137,6 +137,7 @@ Public Class GameLevel
             PlayerControl.Top = playerPos.Y
         End If
 
+        SaveGame.GarantirArquivo()
         InicializarCenario(solids, walls, animatedTrackBars, reversedConveyors)
         RegistrarBlocosQuebraveis()
 
