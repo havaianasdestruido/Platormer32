@@ -115,6 +115,7 @@ Partial Public Class GameLevel
 
         Dim bounds As Rectangle = ctrl.Bounds
         ctrl.Visible = False
+        SaveGame.RegistrarBlocoQuebrado()
         obstaculosCenario.Remove(ctrl)
         paredesCenario.Remove(ctrl)
         Dim tb = TryCast(ctrl, TrackBar)

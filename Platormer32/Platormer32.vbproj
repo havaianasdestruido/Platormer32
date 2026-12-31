@@ -117,6 +117,7 @@
     <Compile Include="Other\BlockBreak.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Other\SaveGame.vb" />
     <Compile Include="Other\GlassWindow.vb">
       <SubType>Form</SubType>
     </Compile>
