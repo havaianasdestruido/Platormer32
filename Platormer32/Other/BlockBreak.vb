@@ -118,7 +118,11 @@ Partial Public Class GameLevel
         ctrl.Visible = False
         obstaculosCenario.Remove(ctrl)
         paredesCenario.Remove(ctrl)
-        trackBarsAnimados.Remove(ctrl)
+        Dim tb = TryCast(ctrl, TrackBar)
+        If tb IsNot Nothing Then
+            trackBarsAnimados.Remove(tb)
+            _velocidadeSuavizadaEsteira.Remove(tb)
+        End If
         If Object.ReferenceEquals(StandingOn, ctrl) Then StandingOn = Nothing
 
         _fragmentos.Add(New FragmentoBloco(bounds, -1.0F, -1.0F)) ' ↖
