@@ -70,7 +70,8 @@ Partial Class Form4
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(1379, 45)
         Me.Button4.TabIndex = 24
-        Me.Button4.Text = "A really long floor that covers a good area of the map"
+        Me.Button4.Text = "A really long floor that covers a good area of the map. Think about it like a rea" &
+    "lly extense floating platform. It's like a very very big concrete floor."
         Me.Button4.UseVisualStyleBackColor = True
         '
         'Button3
