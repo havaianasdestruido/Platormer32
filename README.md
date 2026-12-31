@@ -1,4 +1,4 @@
-# Platormer32
+# Platformer32
 
 Jogo de plataforma aonde todos os sprites são controles Win32
 
@@ -14,6 +14,10 @@ Jogo de plataforma aonde todos os sprites são controles Win32
 - [ ] Música XMOD/ByteBeat
 - [ ] SFX
 - [ ] Tradução pra English :united-state:
+- [ ] Add coeams that unlock new areas
+- [ ] Paid skins so i can earn money
+- [ ] Gambling so i can earn more money
+- [x] Car selling services so i can became even richer muahahahahahah
 
 ## Movimentação
 
