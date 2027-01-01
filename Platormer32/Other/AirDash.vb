@@ -1,7 +1,7 @@
 Imports System.Runtime.InteropServices
 
 Partial Public Class GameLevel
-    ''' <summary>Dash aéreo: apertar E no ar dispara um impulso horizontal com rastro GDI XOR.</summary>
+    ''' <summary>Dash aéreo: apertar E no ar dispara um impulso horizontal com rastro colorido GDI por cima de tudo.</summary>
     Private Const DashForca As Single = 14.0F
     Private Const DashFramesTotais As Integer = 6
     Private Const DashCooldownFrames As Integer = 30
@@ -13,11 +13,13 @@ Partial Public Class GameLevel
     Friend DashDirX As Single = 1.0F
     Friend DashPendente As Boolean = False
 
-    ''' <summary>Retângulos atualmente pintados com XOR no DC do form.</summary>
+    ''' <summary>Retângulos da cauda do dash (do mais antigo ao mais recente).</summary>
+    Private ReadOnly _cauda As New List(Of Rectangle)()
+    ''' <summary>Retângulos efetivamente desenhados no frame anterior (para limpar via Invalidate).</summary>
     Private ReadOnly _rastroDesenhado As New List(Of Rectangle)()
 
-    ' R2_XORPEN = 7: pinta com XOR sobre tudo que já está no DC (botões, paredes, etc.)
-    Private Const R2_XORPEN As Integer = 7
+    ' PATINVERT (0x005A0049): equivalente de SRCINVERT para brush colorido (inverte destino com a cor do brush)
+    Private Const PATINVERT As Integer = &H5A0049
 
     <DllImport("user32.dll")>
     Private Shared Function GetDC(hWnd As IntPtr) As IntPtr
@@ -28,27 +30,19 @@ Partial Public Class GameLevel
     End Function
 
     <DllImport("gdi32.dll")>
-    Private Shared Function SetROP2(hDC As IntPtr, rop As Integer) As Integer
+    Private Shared Function CreateSolidBrush(crColor As UInteger) As IntPtr
     End Function
 
     <DllImport("gdi32.dll")>
-    Private Shared Function CreateSolidBrush(crColor As UInteger) As IntPtr
+    Private Shared Function SelectObject(hDC As IntPtr, hObject As IntPtr) As IntPtr
     End Function
 
     <DllImport("gdi32.dll")>
     Private Shared Function DeleteObject(hObject As IntPtr) As Boolean
     End Function
 
-    <StructLayout(LayoutKind.Sequential)>
-    Private Structure RECT
-        Public Left As Integer
-        Public Top As Integer
-        Public Right As Integer
-        Public Bottom As Integer
-    End Structure
-
-    <DllImport("user32.dll")>
-    Private Shared Function FillRect(hDC As IntPtr, ByRef lprc As RECT, hbr As IntPtr) As Integer
+    <DllImport("gdi32.dll")>
+    Private Shared Function PatBlt(hDC As IntPtr, x As Integer, y As Integer, width As Integer, height As Integer, rop As Integer) As Boolean
     End Function
 
     ''' <summary>Captura E mesmo com botões focados (KeyPreview está ativo no SetupLevel).</summary>
@@ -78,56 +72,71 @@ Partial Public Class GameLevel
         End If
     End Sub
 
-    ''' <summary>Avança o dash e desenha/atualiza o rastro XOR por cima de todos os controles.</summary>
+    ''' <summary>Avança o dash e desenha o rastro colorido sobre todos os controles.</summary>
     Protected Sub AtualizarDash()
-        Dim cauda As New List(Of Rectangle)()
+        ' Repaint LOCALIZADO só das regiões onde havia rastro (nunca a janela inteira)
+        For Each r In _rastroDesenhado
+            Dim limpar As Rectangle = r
+            limpar.Inflate(2, 2)
+            Me.Invalidate(limpar, True)
+        Next
 
         If DashAtivo Then
             FramesDash -= 1
             If FramesDash <= 0 Then
                 DashAtivo = False
             ElseIf PlayerControl IsNot Nothing Then
-                ' Retângulo do rastro: versão menor do player, centralizada
                 Dim w As Integer = Math.Max(4, PlayerControl.Width * 3 \ 4)
                 Dim h As Integer = Math.Max(4, PlayerControl.Height * 3 \ 4)
-                cauda.Add(New Rectangle(playerPos.X + (PlayerControl.Width - w) \ 2,
-                                        playerPos.Y + (PlayerControl.Height - h) \ 2,
-                                        w, h))
+                _cauda.Add(New Rectangle(playerPos.X + (PlayerControl.Width - w) \ 2,
+                                         playerPos.Y + (PlayerControl.Height - h) \ 2,
+                                         w, h))
+                While _cauda.Count > DashCaudaMaxima
+                    _cauda.RemoveAt(0)
+                End While
             End If
+        ElseIf _cauda.Count > 0 Then
+            ' Após o dash terminar, encolhe a cauda um segmento por frame
+            _cauda.RemoveAt(0)
         End If
 
-        ' XOR é a própria inversa: redesenhar _rastroDesenhado apaga; desenhar cauda pinta a nova
-        If _rastroDesenhado.Count > 0 OrElse cauda.Count > 0 Then
-            PintarXor(_rastroDesenhado)
-            PintarXor(cauda)
-            _rastroDesenhado.Clear()
-            _rastroDesenhado.AddRange(cauda)
-        End If
-
-        ' Quando o dash termina e o rastro foi apagado, força repaint completo da janela
-        If Not DashAtivo AndAlso _rastroDesenhado.Count = 0 Then
-            Me.Invalidate(True)
-        End If
+        If _cauda.Count > 0 Then PintarRastro(_cauda)
+        _rastroDesenhado.Clear()
+        _rastroDesenhado.AddRange(_cauda)
     End Sub
 
-    Private Sub PintarXor(retangulos As List(Of Rectangle))
-        If retangulos.Count = 0 Then Return
-
-        Dim hdc As IntPtr = GetDC(Me.Handle)
+    ''' <summary>Pinta a cauda no DC da tela com PATINVERT para passar por cima dos controles filhos.</summary>
+    Private Sub PintarRastro(retangulos As List(Of Rectangle))
+        Dim hdc As IntPtr = GetDC(IntPtr.Zero)
         If hdc = IntPtr.Zero Then Return
-        Dim brush As IntPtr = CreateSolidBrush(&H00FFFFFFUI) ' branco XOR inverte os pixels
+
+        Dim cores As UInteger() = {
+            &H00804000UI, ' azul escuro (cauda)
+            &H00C08000UI, ' azul médio
+            &H00FFFF00UI, ' ciano
+            &H00FFFF80UI  ' ciano claro (cabeça)
+        }
+
+        Dim limiteCliente As Rectangle = Me.RectangleToScreen(Me.ClientRectangle)
+
         Try
-            Dim anterior As Integer = SetROP2(hdc, R2_XORPEN)
-            For Each r In retangulos
-                Dim rc As New RECT() With {
-                    .Left = r.Left, .Top = r.Top, .Right = r.Right, .Bottom = r.Bottom
-                }
-                FillRect(hdc, rc, brush)
+            For i As Integer = 0 To retangulos.Count - 1
+                Dim r As Rectangle = Me.RectangleToScreen(retangulos(i))
+                r.Intersect(limiteCliente)
+                If r.IsEmpty Then Continue For
+
+                Dim idx As Integer = Math.Min(cores.Length - 1, i * cores.Length \ Math.Max(1, retangulos.Count))
+                Dim brush As IntPtr = CreateSolidBrush(cores(idx))
+                Dim antigo As IntPtr = SelectObject(hdc, brush)
+                Try
+                    PatBlt(hdc, r.Left, r.Top, r.Width, r.Height, PATINVERT)
+                Finally
+                    SelectObject(hdc, antigo)
+                    DeleteObject(brush)
+                End Try
             Next
-            SetROP2(hdc, anterior)
         Finally
-            DeleteObject(brush)
-            ReleaseDC(Me.Handle, hdc)
+            ReleaseDC(IntPtr.Zero, hdc)
         End Try
     End Sub
 End Class
