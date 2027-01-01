@@ -9,11 +9,15 @@ Partial Public Class GameLevel
         Public Velocidade As PointF
         Public Alpha As Integer = 255
         Public FramesAteFade As Integer = 5
+        Public Angulo As Single = 0.0F
+        Public VelocidadeAngular As Single = 0.0F
 
         Public Sub New(rect As Rectangle, dirX As Single, dirY As Single)
             Me.Rect = New RectangleF(rect.X, rect.Y, rect.Width, rect.Height)
             ' Mesmo tamanho do bloco original; separam-se nas 4 diagonais
             Me.Velocidade = New PointF(dirX * 2.6F, dirY * 2.6F - 1.0F)
+            ' Cada pedaço gira no ar, com sentidos opostos nas diagonais
+            Me.VelocidadeAngular = dirX * dirY * 7.0F
         End Sub
     End Class
 
@@ -102,7 +106,8 @@ Partial Public Class GameLevel
         For i As Integer = 1 To _fragmentos.Count - 1
             regiao = RectangleF.Union(regiao, ParaSuperficie(_fragmentos(i).Rect))
         Next
-        regiao.Inflate(4.0F, 4.0F)
+        Dim diagonal As Single = Math.Max(regiao.Width, regiao.Height) * 0.5F + 6.0F
+        regiao.Inflate(diagonal, diagonal)
         _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
     End Sub
 
@@ -148,6 +153,7 @@ Partial Public Class GameLevel
             f.Rect.X += f.Velocidade.X
             f.Rect.Y += f.Velocidade.Y
             f.Velocidade.Y += 0.18F ' gravidade leve nos fragmentos
+            f.Angulo += f.VelocidadeAngular
             regiao = RectangleF.Union(regiao, ParaSuperficie(f.Rect))
 
             If f.FramesAteFade > 0 Then
@@ -160,7 +166,9 @@ Partial Public Class GameLevel
         Next
 
         If _fundoFragmentos IsNot Nothing Then
-            regiao.Inflate(4.0F, 4.0F)
+            ' Folga para cobrir os cantos quando o fragmento está girado ~45°
+            Dim diagonal As Single = Math.Max(regiao.Width, regiao.Height) * 0.5F + 6.0F
+            regiao.Inflate(diagonal, diagonal)
             _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
         End If
     End Sub
@@ -173,8 +181,15 @@ Partial Public Class GameLevel
         For Each f In _fragmentos
             If f.Alpha <= 0 Then Continue For
             Dim rect As RectangleF = ParaSuperficie(f.Rect)
+            Dim cx As Single = rect.X + rect.Width / 2.0F
+            Dim cy As Single = rect.Y + rect.Height / 2.0F
+
+            Dim estado As System.Drawing.Drawing2D.GraphicsState = e.Graphics.Save()
+            e.Graphics.TranslateTransform(cx, cy)
+            e.Graphics.RotateTransform(f.Angulo)
             _brushFragmentos.Color = Color.FromArgb(f.Alpha, CorBlocoQuebravel)
-            e.Graphics.FillRectangle(_brushFragmentos, rect.X, rect.Y, rect.Width, rect.Height)
+            e.Graphics.FillRectangle(_brushFragmentos, -rect.Width / 2.0F, -rect.Height / 2.0F, rect.Width, rect.Height)
+            e.Graphics.Restore(estado)
         Next
     End Sub
 End Class
