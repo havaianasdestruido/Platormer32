@@ -7,11 +7,12 @@ Public Class Fase04
                    Nothing,
                    {FloorStart, FloorMid, FloorIce, FloorGoal,
                     WallL, WallR,
-                    Platform1, Platform2, Platform3,
+                    Platform1, Platform2,
                     Brick1, Brick2, BrickDash, BrickAir,
-                    BlockA, BlockB, CeilingTop},
-                   {FloorMid, WallL, WallR, FloorGoal, BlockA, BlockB},
-                   {Platform1, Platform2, Platform3},
+                    BlockA, BlockB, CeilingTop,
+                    Parkour1, Parkour2, Parkour3},
+                   {FloorMid, WallL, WallR, FloorGoal, BlockA, BlockB, Parkour1, Parkour2, Parkour3},
+                   {Platform1, Platform2},
                    New Point(32, 260))
     End Sub
 

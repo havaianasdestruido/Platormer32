@@ -26,7 +26,9 @@ Partial Class Fase04
         Me.BrickAir = New System.Windows.Forms.Button()
         Me.FloorMid = New System.Windows.Forms.Button()
         Me.Brick1 = New System.Windows.Forms.Button()
-        Me.Platform3 = New System.Windows.Forms.TrackBar()
+        Me.Parkour1 = New System.Windows.Forms.Button()
+        Me.Parkour2 = New System.Windows.Forms.Button()
+        Me.Parkour3 = New System.Windows.Forms.Button()
         Me.FloorIce = New System.Windows.Forms.Button()
         Me.BlockB = New System.Windows.Forms.Button()
         Me.BrickDash = New System.Windows.Forms.Button()
@@ -37,7 +39,6 @@ Partial Class Fase04
         Me.FloorGoal = New System.Windows.Forms.Button()
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Platform2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'CeilingTop (enquadramento superior estilo Fase03, com muita folga abaixo)
@@ -121,13 +122,28 @@ Partial Class Fase04
         Me.Brick1.Tag = "BrickLabel"
         Me.Brick1.UseVisualStyleBackColor = False
         '
-        'Platform3 (rota alta rápida de velocidade estilo Celeste)
+        'Parkour1 / Parkour2 / Parkour3 (rota alta de parkour em velocidade)
         '
-        Me.Platform3.Location = New System.Drawing.Point(565, 150)
-        Me.Platform3.Maximum = 50
-        Me.Platform3.Name = "Platform3"
-        Me.Platform3.Size = New System.Drawing.Size(243, 45)
-        Me.Platform3.TabIndex = 8
+        Me.Parkour1.Location = New System.Drawing.Point(540, 195)
+        Me.Parkour1.Name = "Parkour1"
+        Me.Parkour1.Size = New System.Drawing.Size(75, 24)
+        Me.Parkour1.TabIndex = 8
+        Me.Parkour1.Text = ">"
+        Me.Parkour1.UseVisualStyleBackColor = True
+        '
+        Me.Parkour2.Location = New System.Drawing.Point(685, 145)
+        Me.Parkour2.Name = "Parkour2"
+        Me.Parkour2.Size = New System.Drawing.Size(75, 24)
+        Me.Parkour2.TabIndex = 18
+        Me.Parkour2.Text = ">>"
+        Me.Parkour2.UseVisualStyleBackColor = True
+        '
+        Me.Parkour3.Location = New System.Drawing.Point(830, 105)
+        Me.Parkour3.Name = "Parkour3"
+        Me.Parkour3.Size = New System.Drawing.Size(90, 24)
+        Me.Parkour3.TabIndex = 19
+        Me.Parkour3.Text = ">>>"
+        Me.Parkour3.UseVisualStyleBackColor = True
         '
         'FloorIce (slide right to build speed)
         '
@@ -237,7 +253,9 @@ Partial Class Fase04
         Me.Controls.Add(Me.BrickDash)
         Me.Controls.Add(Me.BlockB)
         Me.Controls.Add(Me.FloorIce)
-        Me.Controls.Add(Me.Platform3)
+        Me.Controls.Add(Me.Parkour3)
+        Me.Controls.Add(Me.Parkour2)
+        Me.Controls.Add(Me.Parkour1)
         Me.Controls.Add(Me.Brick1)
         Me.Controls.Add(Me.FloorMid)
         Me.Controls.Add(Me.BrickAir)
@@ -250,7 +268,6 @@ Partial Class Fase04
         Me.Text = "Fase04"
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Platform2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -265,7 +282,9 @@ Partial Class Fase04
     Friend WithEvents BrickAir As Button
     Friend WithEvents FloorMid As Button
     Friend WithEvents Brick1 As Button
-    Friend WithEvents Platform3 As TrackBar
+    Friend WithEvents Parkour1 As Button
+    Friend WithEvents Parkour2 As Button
+    Friend WithEvents Parkour3 As Button
     Friend WithEvents FloorIce As Button
     Friend WithEvents BlockB As Button
     Friend WithEvents BrickDash As Button
