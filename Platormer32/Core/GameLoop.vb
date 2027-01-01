@@ -90,6 +90,10 @@ Partial Public Class GameLevel
             For Each obs In obstaculosCenario
                 If obs Is Nothing OrElse Not obs.Visible Then Continue For
                 If rectX.IntersectsWith(obs.Bounds) Then
+                    If DashAtivo AndAlso EhBlocoQuebravel(obs) Then
+                        AgendarQuebra(obs)
+                        Continue For
+                    End If
                     If passoX > 0 Then
                         proximoX = obs.Left - PlayerControl.Width
                     Else
