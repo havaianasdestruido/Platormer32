@@ -22,6 +22,7 @@ Partial Public Class GameLevel
         Dim dx As Integer = 0
         If teclasPressionadas.Contains(Keys.Left) OrElse teclasPressionadas.Contains(Keys.A) Then dx -= 1
         If teclasPressionadas.Contains(Keys.Right) OrElse teclasPressionadas.Contains(Keys.D) Then dx += 1
+        If dx = 0 Then dx = GamepadInput.EixoX
         Return dx
     End Function
 

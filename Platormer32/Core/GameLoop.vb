@@ -6,6 +6,13 @@ Partial Public Class GameLevel
         If PlayerControl Is Nothing Then Return
         If obstaculosCenario.Count = 0 Then InicializarCenario(GetSolids(), GetWallSolids(), GetAnimatedTrackBars())
 
+        GamepadInput.Atualizar()
+        If GamepadInput.ConsumirVoltar() Then
+            VoltarAoTitle()
+            Return
+        End If
+        If GamepadInput.ConsumirDash() Then DashPendente = True
+
         Dim dx As Integer = LerEixoX()
         Dim dy As Integer = 0
 

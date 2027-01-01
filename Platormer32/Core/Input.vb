@@ -47,7 +47,8 @@ Partial Public Class GameLevel
     Protected Sub ProcessarPulo(dx As Integer)
         Dim querPularAgora As Boolean = teclasPressionadas.Contains(Keys.Space) OrElse
                                           teclasPressionadas.Contains(Keys.Up) OrElse
-                                          teclasPressionadas.Contains(Keys.W)
+                                          teclasPressionadas.Contains(Keys.W) OrElse
+                                          GamepadInput.PuloSegurado
         Dim puloPressionadoNesteFrame As Boolean = querPularAgora AndAlso (Not puloSegurado)
         puloSegurado = querPularAgora
 

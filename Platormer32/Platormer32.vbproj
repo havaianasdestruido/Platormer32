@@ -130,6 +130,7 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Other\AirDash.vb" />
+    <Compile Include="Other\GamepadInput.vb" />
     <Compile Include="Other\Localization.vb" />
     <Compile Include="Other\IceBlocks.vb" />
     <Compile Include="Screens\LevelSelector.Designer.vb">
