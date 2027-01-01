@@ -527,7 +527,8 @@ Public Class GameLevel
         For Each obs In obstaculosCenario
             If obs Is Nothing OrElse Not obs.Visible Then Continue For
             If rectY.IntersectsWith(obs.Bounds) Then
-                If EhBlocoQuebravel(obs) Then
+                ' Só quebra quando o player sobe (passoY < 0) e bate a nuca no fundo do bloco
+                If passoY < 0 AndAlso playerPos.Y >= obs.Bottom AndAlso EhBlocoQuebravel(obs) Then
                     AgendarQuebra(obs)
                     Continue For
                 End If
