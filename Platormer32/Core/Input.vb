@@ -4,9 +4,10 @@ Partial Public Class GameLevel
     Protected Overrides Function ProcessCmdKey(ByRef msg As Message, keyData As Keys) As Boolean
         Dim key As Keys = keyData And Keys.KeyCode
 
-        If key = Keys.Left OrElse key = Keys.Right OrElse key = Keys.Up OrElse key = Keys.Down Then
+        If key = Keys.Left OrElse key = Keys.Right OrElse key = Keys.Up OrElse key = Keys.Down OrElse
+           key = Keys.W OrElse key = Keys.A OrElse key = Keys.S OrElse key = Keys.D Then
             teclasPressionadas.Add(key)
-            Return True ' Impede o WinForms de mudar foco com as setas
+            Return True ' Impede o WinForms de mudar foco com as setas/WASD
         End If
 
         If key = Keys.X AndAlso (keyData And Keys.Modifiers) = Keys.None Then
@@ -44,7 +45,9 @@ Partial Public Class GameLevel
 
     ''' <summary>Gerencia coyote time, jump buffer, altura variável do pulo e wall jump.</summary>
     Protected Sub ProcessarPulo(dx As Integer)
-        Dim querPularAgora As Boolean = teclasPressionadas.Contains(Keys.Space) OrElse teclasPressionadas.Contains(Keys.Up)
+        Dim querPularAgora As Boolean = teclasPressionadas.Contains(Keys.Space) OrElse
+                                          teclasPressionadas.Contains(Keys.Up) OrElse
+                                          teclasPressionadas.Contains(Keys.W)
         Dim puloPressionadoNesteFrame As Boolean = querPularAgora AndAlso (Not puloSegurado)
         puloSegurado = querPularAgora
 

@@ -20,8 +20,8 @@ Partial Public Class GameLevel
     ''' <summary>Lê o eixo horizontal (-1, 0, +1) a partir das teclas pressionadas.</summary>
     Protected Function LerEixoX() As Integer
         Dim dx As Integer = 0
-        If teclasPressionadas.Contains(Keys.Left) Then dx -= 1
-        If teclasPressionadas.Contains(Keys.Right) Then dx += 1
+        If teclasPressionadas.Contains(Keys.Left) OrElse teclasPressionadas.Contains(Keys.A) Then dx -= 1
+        If teclasPressionadas.Contains(Keys.Right) OrElse teclasPressionadas.Contains(Keys.D) Then dx += 1
         Return dx
     End Function
 
