@@ -103,10 +103,19 @@
     End Function
 
     Private Sub Title_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        Timer1.Stop()
+        SaveGame.SalvarAgora()
         For Each f As Font In _hoverFonts.Values
             f.Dispose()
         Next
         _hoverFonts.Clear()
+
+        ' Fecha qualquer menu/nível escondido para não deixar o processo vivo em segundo plano
+        If Not e.Cancel Then
+            For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
+                If f IsNot Me Then f.Close()
+            Next
+        End If
     End Sub
 
     Private ReadOnly _labelClicks As String() = { ' funni

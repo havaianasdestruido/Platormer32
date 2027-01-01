@@ -3,6 +3,15 @@
         Debug.Print("LevelSelector screen loaded")
     End Sub
 
+    Private Sub LevelSelector_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        ' Fecha todos os forms (inclusive o Title escondido) para encerrar o processo
+        If Not e.Cancel Then
+            For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
+                If f IsNot Me Then f.Close()
+            Next
+        End If
+    End Sub
+
     Private Sub imAshamedThatIAddedTooManyLevels()
         MessageBox.Show("Currently I haven't added this level to the game. Yet.", ":(", MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
