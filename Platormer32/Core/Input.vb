@@ -15,6 +15,11 @@ Partial Public Class GameLevel
             Return True
         End If
 
+        If key = Keys.R AndAlso (keyData And Keys.Modifiers) = Keys.None Then
+            ReiniciarNivel()
+            Return True
+        End If
+
         Return MyBase.ProcessCmdKey(msg, keyData)
     End Function
 

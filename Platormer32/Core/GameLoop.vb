@@ -11,6 +11,10 @@ Partial Public Class GameLevel
             VoltarAoTitle()
             Return
         End If
+        If GamepadInput.ConsumirReiniciar() Then
+            ReiniciarNivel()
+            Return
+        End If
         If GamepadInput.ConsumirDash() Then DashPendente = True
 
         Dim dx As Integer = LerEixoX()

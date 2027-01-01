@@ -9,6 +9,7 @@ Public Module GamepadInput
     Private Const XINPUT_GAMEPAD_DPAD_DOWN As UShort = &H2
     Private Const XINPUT_GAMEPAD_DPAD_LEFT As UShort = &H4
     Private Const XINPUT_GAMEPAD_DPAD_RIGHT As UShort = &H8
+    Private Const XINPUT_GAMEPAD_START As UShort = &H10
     Private Const XINPUT_GAMEPAD_BACK As UShort = &H20
     Private Const XINPUT_GAMEPAD_LEFT_SHOULDER As UShort = &H100
     Private Const XINPUT_GAMEPAD_RIGHT_SHOULDER As UShort = &H200
@@ -53,6 +54,7 @@ Public Module GamepadInput
     Private _puloSegurado As Boolean = False
     Private _dashPressionado As Boolean = False
     Private _voltarPressionado As Boolean = False
+    Private _reiniciarPressionado As Boolean = False
     Private _cimaAnterior As Boolean = False
     Private _baixoAnterior As Boolean = False
     Private _cimaPressionado As Boolean = False
@@ -91,6 +93,13 @@ Public Module GamepadInput
         Return v
     End Function
 
+    ''' <summary>Consome o evento de reiniciar o nível (botão Start).</summary>
+    Public Function ConsumirReiniciar() As Boolean
+        Dim v As Boolean = _reiniciarPressionado
+        _reiniciarPressionado = False
+        Return v
+    End Function
+
     ''' <summary>Navega botões de um menu com D-Pad/analógico (cima/baixo) e confirma com X/A.</summary>
     Public Sub ProcessarMenu(form As Form)
         If form Is Nothing OrElse Not form.Visible Then Return
@@ -117,6 +126,7 @@ Public Module GamepadInput
         _puloSegurado = False
         _dashPressionado = False
         _voltarPressionado = False
+        _reiniciarPressionado = False
         _cimaPressionado = False
         _baixoPressionado = False
         _confirmarPressionado = False
@@ -166,6 +176,9 @@ Public Module GamepadInput
 
         ' Voltar ao título: Back
         _voltarPressionado = (recemPressionados And XINPUT_GAMEPAD_BACK) <> 0
+
+        ' Reiniciar nível: Start
+        _reiniciarPressionado = (recemPressionados And XINPUT_GAMEPAD_START) <> 0
     End Sub
 
     Private Function LerEstadoSeguro(indice As UInteger, ByRef estado As XINPUT_STATE) As UInteger

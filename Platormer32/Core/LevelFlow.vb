@@ -55,7 +55,7 @@ Partial Public Class GameLevel
     End Sub
 
     ''' <summary>Abre uma nova instância deste mesmo formulário e fecha a atual.</summary>
-    Private Sub ReiniciarNivel()
+    Friend Sub ReiniciarNivel()
         If Me.InvokeRequired Then
             Me.Invoke(Sub() ReiniciarNivel())
             Return
