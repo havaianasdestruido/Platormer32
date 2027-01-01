@@ -10,6 +10,7 @@ Partial Public Class GameLevel
         Dim dy As Integer = 0
 
         verificarContatoParede()
+        AtualizarContatoComGelo()
         ProcessarPulo(dx)
 
         tratarInput(dx, dy)
@@ -24,7 +25,10 @@ Partial Public Class GameLevel
     ''' <summary>Aceleração/momentum horizontal e colisão no eixo X.</summary>
     Public Sub tratarInput(dx As Integer, dy As Integer)
         Dim passoX As Integer
-        If framesBloqueioInputX > 0 Then
+        If EmContatoComGelo AndAlso Math.Abs(velocidadeX) > 0.05F Then
+            ' No gelo não há aceleração nem atrito: preserva exatamente a velocidade atual
+            passoX = CInt(Math.Round(velocidadeX))
+        ElseIf framesBloqueioInputX > 0 Then
             framesBloqueioInputX -= 1
             If framesBloqueioInputX < framesBloqueioWallJump \ 2 AndAlso dx <> 0 Then
                 velocidadeX = (velocidadeX * 0.7F) + (dx * velocidade * 0.3F)
