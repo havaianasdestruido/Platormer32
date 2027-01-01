@@ -33,7 +33,8 @@ Partial Public Class GameLevel
         InicializarCenario(solids, walls, animatedTrackBars, reversedConveyors)
         RegistrarBlocosQuebraveis()
 
-        gameTimer.Interval = 10
+        ' ~60 FPS de tick WinForms; a física roda em passos fixos de 10ms via acumulador
+        gameTimer.Interval = 16
         gameTimer.Start()
 
         inicializado = True

@@ -21,7 +21,16 @@ Partial Public Class GameLevel
     End Sub
 
     Private Sub gameTimer_Tick(sender As Object, e As EventArgs) Handles gameTimer.Tick
-        loopPrincipal()
+        ' Fixed timestep: o timer roda a ~60 FPS (16ms), mas a física avança
+        ' em passos idênticos de 10ms — preserva toda a calibração de momentum.
+        AcumuladorMs += gameTimer.Interval
+        Dim passos As Integer = 0
+        While AcumuladorMs >= PassoFisicaMs AndAlso passos < 3
+            AcumuladorMs -= PassoFisicaMs
+            loopPrincipal()
+            passos += 1
+        End While
+        If passos = 3 Then AcumuladorMs = 0 ' evita acumular dívida se o form travar
     End Sub
 
     ''' <summary>Gerencia coyote time, jump buffer, altura variável do pulo e wall jump.</summary>

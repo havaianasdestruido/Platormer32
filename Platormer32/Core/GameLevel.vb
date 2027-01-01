@@ -51,6 +51,10 @@ Public Class GameLevel
 
     Protected ReadOnly velocidade As Integer = 5
 
+    ''' <summary>Passo fixo da física (ms). O timer dispara a ~60 FPS (16ms) e acumula até este passo.</summary>
+    Friend Const PassoFisicaMs As Integer = 10
+    Friend AcumuladorMs As Integer = 0
+
 #End Region
 
 #Region "State"
