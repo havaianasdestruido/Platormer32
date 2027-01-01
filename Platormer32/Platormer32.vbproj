@@ -123,6 +123,7 @@
     <Compile Include="Other\GlassWindow.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Other\AirDash.vb" />
     <Compile Include="Other\IceBlocks.vb" />
     <Compile Include="Screens\LevelSelector.Designer.vb">
       <DependentUpon>LevelSelector.vb</DependentUpon>

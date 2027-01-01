@@ -12,6 +12,7 @@ Partial Public Class GameLevel
         verificarContatoParede()
         AtualizarContatoComGelo()
         ProcessarPulo(dx)
+        ProcessarDash(dx)
 
         tratarInput(dx, dy)
         calcularGravidade()
@@ -20,12 +21,16 @@ Partial Public Class GameLevel
         AtualizarFragmentos()
         VerificarFlag()
         VerificarQuedaForaDoMapa()
+        AtualizarDash() ' GDI XOR por cima de todos os controles no fim do frame
     End Sub
 
     ''' <summary>Aceleração/momentum horizontal e colisão no eixo X.</summary>
     Public Sub tratarInput(dx As Integer, dy As Integer)
         Dim passoX As Integer
-        If EmContatoComGelo AndAlso Math.Abs(velocidadeX) > 0.05F Then
+        If DashAtivo Then
+            ' Durante o dash a velocidade é fixa (sem aceleração nem atrito)
+            passoX = CInt(Math.Round(velocidadeX))
+        ElseIf EmContatoComGelo AndAlso Math.Abs(velocidadeX) > 0.05F Then
             ' No gelo não há aceleração nem atrito: preserva exatamente a velocidade atual
             passoX = CInt(Math.Round(velocidadeX))
         ElseIf framesBloqueioInputX > 0 Then
