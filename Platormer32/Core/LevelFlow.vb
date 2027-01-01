@@ -7,7 +7,7 @@ Partial Public Class GameLevel
         If RectJogador().IntersectsWith(FlagControl.Bounds) Then
             transicaoFaseEmAndamento = True
             FlagControl.Checked = True
-            FlagControl.Refresh()
+            FlagControl.Invalidate()
 
             delayTransicao = New Timer() With {.Interval = DelayTransicaoMs}
             AddHandler delayTransicao.Tick, AddressOf AvancarFase
@@ -34,6 +34,7 @@ Partial Public Class GameLevel
         If proximaFaseFactory IsNot Nothing Then
             Dim proximaFase As Form = proximaFaseFactory()
             If proximaFase IsNot Nothing Then
+                fechandoPorTransicao = True
                 proximaFase.Show()
                 Me.Close()
                 Return
@@ -64,6 +65,7 @@ Partial Public Class GameLevel
 
         Dim novoNivel As Form = TryCast(Activator.CreateInstance(Me.GetType()), Form)
         If novoNivel IsNot Nothing Then
+            fechandoPorTransicao = True
             novoNivel.Show()
             Me.Close()
         Else
@@ -79,6 +81,42 @@ Partial Public Class GameLevel
             delayTransicao.Dispose()
             delayTransicao = Nothing
         End If
+
+        ' Saída do jogador (clicar no X da fase ou apertar X): grava o save
+        ' antes de fechar e volta pra tela inicial em vez de encerrar o app.
+        If Not fechandoPorTransicao Then
+            SaveGame.SalvarAgora()
+            If Not e.Cancel Then VoltarAoTitle()
+        End If
+
         MyBase.OnFormClosing(e)
+    End Sub
+
+    ''' <summary>Grava o save e retorna à tela inicial, fechando menus/levels abertos.</summary>
+    Friend Sub VoltarAoTitle()
+        SaveGame.SalvarAgora()
+        gameTimer.Stop()
+        fechandoPorTransicao = True
+
+        For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
+            If f IsNot Me AndAlso Not TypeOf f Is Title Then
+                Dim nivel As GameLevel = TryCast(f, GameLevel)
+                If nivel IsNot Nothing Then nivel.fechandoPorTransicao = True
+                f.Close()
+            End If
+        Next
+
+        Dim telaInicial As Title = Nothing
+        For Each f As Form In Application.OpenForms.Cast(Of Form)()
+            If TypeOf f Is Title Then
+                telaInicial = DirectCast(f, Title)
+                Exit For
+            End If
+        Next
+
+        If telaInicial Is Nothing Then telaInicial = New Title()
+        telaInicial.Show()
+        telaInicial.BringToFront()
+        Me.Close()
     End Sub
 End Class
