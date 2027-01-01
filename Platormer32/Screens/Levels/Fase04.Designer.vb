@@ -101,11 +101,11 @@ Partial Class Fase04
         Me.FloorIce.Tag = "Form4LongFloorJoke"
         Me.FloorIce.UseVisualStyleBackColor = False
         '
-        'Ceiling1
+        'Ceiling1 (bem alto, só para guiar visualmente sem travar pulo)
         '
         Me.Ceiling1.Location = New System.Drawing.Point(495, 12)
         Me.Ceiling1.Name = "Ceiling1"
-        Me.Ceiling1.Size = New System.Drawing.Size(340, 45)
+        Me.Ceiling1.Size = New System.Drawing.Size(340, 28)
         Me.Ceiling1.TabIndex = 6
         Me.Ceiling1.Text = My.Resources.Strings.CeilingLabel
         Me.Ceiling1.Tag = "CeilingLabel"
@@ -151,11 +151,11 @@ Partial Class Fase04
         Me.FloorMid.Tag = "Form4Concrete"
         Me.FloorMid.UseVisualStyleBackColor = True
         '
-        'WallChimneyL
+        'WallChimneyL (topo em y=150 -> folga de 110px abaixo do teto)
         '
-        Me.WallChimneyL.Location = New System.Drawing.Point(1045, 95)
+        Me.WallChimneyL.Location = New System.Drawing.Point(1045, 150)
         Me.WallChimneyL.Name = "WallChimneyL"
-        Me.WallChimneyL.Size = New System.Drawing.Size(36, 224)
+        Me.WallChimneyL.Size = New System.Drawing.Size(36, 175)
         Me.WallChimneyL.TabIndex = 11
         Me.WallChimneyL.Text = My.Resources.Strings.WallVertical
         Me.WallChimneyL.Tag = "WallVertical"
@@ -163,19 +163,19 @@ Partial Class Fase04
         '
         'WallChimneyR
         '
-        Me.WallChimneyR.Location = New System.Drawing.Point(1165, 165)
+        Me.WallChimneyR.Location = New System.Drawing.Point(1165, 180)
         Me.WallChimneyR.Name = "WallChimneyR"
-        Me.WallChimneyR.Size = New System.Drawing.Size(36, 222)
+        Me.WallChimneyR.Size = New System.Drawing.Size(36, 207)
         Me.WallChimneyR.TabIndex = 12
         Me.WallChimneyR.Text = My.Resources.Strings.WallVertical
         Me.WallChimneyR.Tag = "WallVertical"
         Me.WallChimneyR.UseVisualStyleBackColor = True
         '
-        'Ceiling2
+        'Ceiling2 (mais fino para dar bastante altura de pulo)
         '
         Me.Ceiling2.Location = New System.Drawing.Point(940, 12)
         Me.Ceiling2.Name = "Ceiling2"
-        Me.Ceiling2.Size = New System.Drawing.Size(580, 45)
+        Me.Ceiling2.Size = New System.Drawing.Size(580, 28)
         Me.Ceiling2.TabIndex = 13
         Me.Ceiling2.Text = My.Resources.Strings.CeilingLabel
         Me.Ceiling2.Tag = "CeilingLabel"
