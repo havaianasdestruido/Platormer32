@@ -77,7 +77,7 @@ Partial Class Title
         '
         Me.Button4.Location = New System.Drawing.Point(12, 150)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(517, 23)
+        Me.Button4.Size = New System.Drawing.Size(517, 30)
         Me.Button4.TabIndex = 4
         Me.Button4.Text = "Play"
         Me.Button4.UseVisualStyleBackColor = True
@@ -86,7 +86,7 @@ Partial Class Title
         '
         Me.Button5.Location = New System.Drawing.Point(12, 214)
         Me.Button5.Name = "Button5"
-        Me.Button5.Size = New System.Drawing.Size(517, 23)
+        Me.Button5.Size = New System.Drawing.Size(517, 30)
         Me.Button5.TabIndex = 5
         Me.Button5.Text = "Levels"
         Me.Button5.UseVisualStyleBackColor = True
@@ -95,7 +95,7 @@ Partial Class Title
         '
         Me.Button6.Location = New System.Drawing.Point(12, 284)
         Me.Button6.Name = "Button6"
-        Me.Button6.Size = New System.Drawing.Size(517, 23)
+        Me.Button6.Size = New System.Drawing.Size(517, 30)
         Me.Button6.TabIndex = 6
         Me.Button6.Text = "About"
         Me.Button6.UseVisualStyleBackColor = True
