@@ -50,6 +50,7 @@ Partial Public Class GameLevel
         If transicaoFaseEmAndamento Then Return
         If playerPos.Y > LimiteQueda Then
             transicaoFaseEmAndamento = True
+            GamepadInput.Vibrar(220, 52000, 42000)
             ReiniciarNivel()
         End If
     End Sub
