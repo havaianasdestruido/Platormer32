@@ -85,9 +85,13 @@
     <Compile Include="Animation\TB.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Core.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Core\GameLevel.vb" />
+    <Compile Include="Core\GameLoop.vb" />
+    <Compile Include="Core\Gravity.vb" />
+    <Compile Include="Core\Input.vb" />
+    <Compile Include="Core\LevelFlow.vb" />
+    <Compile Include="Core\LevelSetup.vb" />
+    <Compile Include="Core\Player.vb" />
     <Compile Include="DebuggingHelper.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -151,9 +155,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Core.resx">
-      <DependentUpon>Core.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Screens\Levels\Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>
     </EmbeddedResource>
