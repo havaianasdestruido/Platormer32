@@ -18,10 +18,8 @@ Partial Public Class GameLevel
         calcularGravidade()
         ProcessarQuebras()
         doAnimation() ' animação dos controles
-        AtualizarFragmentos()
         VerificarFlag()
         VerificarQuedaForaDoMapa()
-        AtualizarDash() ' GDI XOR por cima de todos os controles no fim do frame
     End Sub
 
     ''' <summary>Aceleração/momentum horizontal e colisão no eixo X.</summary>

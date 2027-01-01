@@ -9,6 +9,11 @@ Partial Public Class GameLevel
             Return True ' Impede o WinForms de mudar foco com as setas
         End If
 
+        If key = Keys.X AndAlso (keyData And Keys.Modifiers) = Keys.None Then
+            VoltarAoTitle()
+            Return True
+        End If
+
         Return MyBase.ProcessCmdKey(msg, keyData)
     End Function
 
@@ -31,6 +36,10 @@ Partial Public Class GameLevel
             passos += 1
         End While
         If passos = 3 Then AcumuladorMs = 0 ' evita acumular dívida se o form travar
+        If passos > 0 AndAlso inicializado AndAlso Not transicaoFaseEmAndamento Then
+            AtualizarFragmentos()
+            AtualizarDash()
+        End If
     End Sub
 
     ''' <summary>Gerencia coyote time, jump buffer, altura variável do pulo e wall jump.</summary>
