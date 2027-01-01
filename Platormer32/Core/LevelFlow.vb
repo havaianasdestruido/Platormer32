@@ -86,14 +86,14 @@ Partial Public Class GameLevel
         ' antes de fechar e volta pra tela inicial em vez de encerrar o app.
         If Not fechandoPorTransicao Then
             SaveGame.SalvarAgora()
-            If Not e.Cancel Then VoltarAoTitle()
+            If Not e.Cancel Then VoltarAoTitle(False)
         End If
 
         MyBase.OnFormClosing(e)
     End Sub
 
     ''' <summary>Grava o save e retorna à tela inicial, fechando menus/levels abertos.</summary>
-    Friend Sub VoltarAoTitle()
+    Friend Sub VoltarAoTitle(Optional fecharEsteForm As Boolean = True)
         SaveGame.SalvarAgora()
         gameTimer.Stop()
         fechandoPorTransicao = True
@@ -117,6 +117,6 @@ Partial Public Class GameLevel
         If telaInicial Is Nothing Then telaInicial = New Title()
         telaInicial.Show()
         telaInicial.BringToFront()
-        Me.Close()
+        If fecharEsteForm Then Me.Close()
     End Sub
 End Class
