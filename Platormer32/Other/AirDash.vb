@@ -63,8 +63,11 @@ Partial Public Class GameLevel
             DashPendente = False
             If Not noChao AndAlso Not DashAtivo AndAlso CooldownDash = 0 Then
                 DashDirX = If(dx <> 0, CSng(dx), If(velocidadeX <> 0.0F, Math.Sign(velocidadeX), 1.0F))
-                velocidadeX = DashDirX * DashForca
-                velocidadeY = 0.0F
+                Dim velAtualMesmaDirecao As Single = If(Math.Sign(velocidadeX) = Math.Sign(DashDirX), Math.Abs(velocidadeX), 0.0F)
+                Dim novaVelX As Single = Math.Min(velocidadeMaximaX, Math.Max(DashForca, velAtualMesmaDirecao + DashForca * 0.35F))
+                velocidadeX = DashDirX * novaVelX
+                ' Preserva o impulso de subida se ainda estiver subindo
+                If velocidadeY > 0.0F Then velocidadeY = 0.0F
                 DashAtivo = True
                 FramesDash = DashFramesTotais
                 CooldownDash = DashCooldownFrames
