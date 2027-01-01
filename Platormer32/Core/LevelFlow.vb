@@ -92,31 +92,39 @@ Partial Public Class GameLevel
         MyBase.OnFormClosing(e)
     End Sub
 
+    Private Shared _voltandoAoTitle As Boolean = False
+
     ''' <summary>Grava o save e retorna à tela inicial, fechando menus/levels abertos.</summary>
     Friend Sub VoltarAoTitle(Optional fecharEsteForm As Boolean = True)
-        SaveGame.SalvarAgora()
-        gameTimer.Stop()
-        fechandoPorTransicao = True
+        If _voltandoAoTitle Then Return
+        _voltandoAoTitle = True
+        Try
+            SaveGame.SalvarAgora()
+            gameTimer.Stop()
+            fechandoPorTransicao = True
 
-        For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
-            If f IsNot Me AndAlso Not TypeOf f Is Title Then
-                Dim nivel As GameLevel = TryCast(f, GameLevel)
-                If nivel IsNot Nothing Then nivel.fechandoPorTransicao = True
-                f.Close()
-            End If
-        Next
+            For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
+                If f IsNot Me AndAlso Not TypeOf f Is Title Then
+                    Dim nivel As GameLevel = TryCast(f, GameLevel)
+                    If nivel IsNot Nothing Then nivel.fechandoPorTransicao = True
+                    f.Hide()
+                End If
+            Next
 
-        Dim telaInicial As Title = Nothing
-        For Each f As Form In Application.OpenForms.Cast(Of Form)()
-            If TypeOf f Is Title Then
-                telaInicial = DirectCast(f, Title)
-                Exit For
-            End If
-        Next
+            Dim telaInicial As Title = Nothing
+            For Each f As Form In Application.OpenForms.Cast(Of Form)()
+                If TypeOf f Is Title Then
+                    telaInicial = DirectCast(f, Title)
+                    Exit For
+                End If
+            Next
 
-        If telaInicial Is Nothing Then telaInicial = New Title()
-        telaInicial.Show()
-        telaInicial.BringToFront()
-        If fecharEsteForm Then Me.Close()
+            If telaInicial Is Nothing Then telaInicial = New Title()
+            telaInicial.Show()
+            telaInicial.BringToFront()
+            If fecharEsteForm Then Me.Close()
+        Finally
+            _voltandoAoTitle = False
+        End Try
     End Sub
 End Class

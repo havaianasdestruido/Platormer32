@@ -10,13 +10,15 @@ Public Class LevelSelector
         GamepadInput.ProcessarMenu(Me)
     End Sub
 
+    Private _fechandoTudo As Boolean = False
+
     Private Sub LevelSelector_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        If _fechandoTudo OrElse e.Cancel Then Return
+        _fechandoTudo = True
         ' Fecha todos os forms (inclusive o Title escondido) para encerrar o processo
-        If Not e.Cancel Then
-            For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
-                If f IsNot Me Then f.Close()
-            Next
-        End If
+        For Each f As Form In Application.OpenForms.Cast(Of Form)().ToList()
+            If f IsNot Me Then f.Close()
+        Next
     End Sub
 
     Private Sub imAshamedThatIAddedTooManyLevels()
