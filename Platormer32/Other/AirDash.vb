@@ -19,7 +19,7 @@ Partial Public Class GameLevel
     ' R2_XORPEN = 7: pinta com XOR sobre tudo que já está no DC (botões, paredes, etc.)
     Private Const R2_XORPEN As Integer = 7
 
-    <DllImport("gdi32.dll")>
+    <DllImport("user32.dll")>
     Private Shared Function GetDC(hWnd As IntPtr) As IntPtr
     End Function
 
