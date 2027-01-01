@@ -72,7 +72,8 @@ Partial Class Form4
         Me.Button4.TabIndex = 24
         Me.Button4.Text = "A really long floor that covers a good area of the map. Think about it like a rea" &
     "lly extense floating platform. It's like a very very big concrete floor."
-        Me.Button4.UseVisualStyleBackColor = True
+        Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(173, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.Button4.UseVisualStyleBackColor = False
         '
         'Button3
         '
