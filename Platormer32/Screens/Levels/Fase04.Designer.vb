@@ -19,166 +19,248 @@ Partial Class Fase04
     Private Sub InitializeComponent()
         Me.Player = New System.Windows.Forms.Button()
         Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.BtnStart = New System.Windows.Forms.Button()
-        Me.TrackBar1 = New System.Windows.Forms.TrackBar()
-        Me.Break1 = New System.Windows.Forms.Button()
-        Me.BtnMid = New System.Windows.Forms.Button()
-        Me.BtnIce = New System.Windows.Forms.Button()
-        Me.Break2 = New System.Windows.Forms.Button()
-        Me.WallL = New System.Windows.Forms.Button()
-        Me.WallR = New System.Windows.Forms.Button()
-        Me.TrackBar2 = New System.Windows.Forms.TrackBar()
-        Me.BtnHigh = New System.Windows.Forms.Button()
-        Me.BtnGoal = New System.Windows.Forms.Button()
-        Me.LabelHint = New System.Windows.Forms.Label()
-        CType(Me.TrackBar1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.TrackBar2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Platform1 = New System.Windows.Forms.TrackBar()
+        Me.Platform2 = New System.Windows.Forms.TrackBar()
+        Me.Platform3 = New System.Windows.Forms.TrackBar()
+        Me.FloorLeft = New System.Windows.Forms.Button()
+        Me.FloorMid = New System.Windows.Forms.Button()
+        Me.FloorIce = New System.Windows.Forms.Button()
+        Me.FloorGoal = New System.Windows.Forms.Button()
+        Me.WallStart = New System.Windows.Forms.Button()
+        Me.WallCorridor = New System.Windows.Forms.Button()
+        Me.WallChimneyL = New System.Windows.Forms.Button()
+        Me.WallChimneyR = New System.Windows.Forms.Button()
+        Me.WallEnd = New System.Windows.Forms.Button()
+        Me.Ceiling1 = New System.Windows.Forms.Button()
+        Me.Ceiling2 = New System.Windows.Forms.Button()
+        Me.Brick1 = New System.Windows.Forms.Button()
+        Me.Brick2 = New System.Windows.Forms.Button()
+        Me.Brick3 = New System.Windows.Forms.Button()
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Platform2, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Player
         '
-        Me.Player.BackColor = System.Drawing.SystemColors.Highlight
-        Me.Player.FlatStyle = System.Windows.Forms.FlatStyle.System
-        Me.Player.Location = New System.Drawing.Point(16, 36)
+        Me.Player.Location = New System.Drawing.Point(12, 12)
         Me.Player.Name = "Player"
-        Me.Player.Size = New System.Drawing.Size(22, 22)
+        Me.Player.Size = New System.Drawing.Size(35, 35)
         Me.Player.TabIndex = 0
-        Me.Player.UseVisualStyleBackColor = False
+        Me.Player.Text = ":)"
+        Me.Player.UseVisualStyleBackColor = True
         '
-        'BtnStart
+        'Platform1 (starting conveyor right)
         '
-        Me.BtnStart.Location = New System.Drawing.Point(8, 72)
-        Me.BtnStart.Name = "BtnStart"
-        Me.BtnStart.Size = New System.Drawing.Size(90, 28)
-        Me.BtnStart.TabIndex = 1
-        Me.BtnStart.Text = "Start"
-        Me.BtnStart.UseVisualStyleBackColor = True
+        Me.Platform1.Location = New System.Drawing.Point(12, 87)
+        Me.Platform1.Maximum = 50
+        Me.Platform1.Name = "Platform1"
+        Me.Platform1.Size = New System.Drawing.Size(243, 45)
+        Me.Platform1.TabIndex = 1
         '
-        'TrackBar1 (conveyor right)
+        'FloorLeft
         '
-        Me.TrackBar1.Location = New System.Drawing.Point(108, 120)
-        Me.TrackBar1.Name = "TrackBar1"
-        Me.TrackBar1.Size = New System.Drawing.Size(170, 45)
-        Me.TrackBar1.TabIndex = 2
+        Me.FloorLeft.Location = New System.Drawing.Point(12, 138)
+        Me.FloorLeft.Name = "FloorLeft"
+        Me.FloorLeft.Size = New System.Drawing.Size(131, 300)
+        Me.FloorLeft.TabIndex = 2
+        Me.FloorLeft.Text = My.Resources.Strings.Form4WallJoke
+        Me.FloorLeft.Tag = "Form4WallJoke"
+        Me.FloorLeft.UseVisualStyleBackColor = True
         '
-        'Break1 (breakable block mid-air after conveyor)
+        'WallStart
         '
-        Me.Break1.BackColor = System.Drawing.Color.FromArgb(255, 128, 0)
-        Me.Break1.Location = New System.Drawing.Point(290, 145)
-        Me.Break1.Name = "Break1"
-        Me.Break1.Size = New System.Drawing.Size(34, 34)
-        Me.Break1.TabIndex = 3
-        Me.Break1.UseVisualStyleBackColor = False
+        Me.WallStart.Location = New System.Drawing.Point(261, 87)
+        Me.WallStart.Name = "WallStart"
+        Me.WallStart.Size = New System.Drawing.Size(226, 45)
+        Me.WallStart.TabIndex = 3
+        Me.WallStart.Text = My.Resources.Strings.WallSpacedFloor
+        Me.WallStart.Tag = "WallSpacedFloor"
+        Me.WallStart.UseVisualStyleBackColor = True
         '
-        'BtnMid
+        'Brick1
         '
-        Me.BtnMid.Location = New System.Drawing.Point(250, 210)
-        Me.BtnMid.Name = "BtnMid"
-        Me.BtnMid.Size = New System.Drawing.Size(100, 26)
-        Me.BtnMid.TabIndex = 4
-        Me.BtnMid.Text = "Mid"
-        Me.BtnMid.UseVisualStyleBackColor = True
+        Me.Brick1.BackColor = System.Drawing.Color.FromArgb(255, 128, 0)
+        Me.Brick1.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Brick1.Location = New System.Drawing.Point(350, 178)
+        Me.Brick1.Name = "Brick1"
+        Me.Brick1.Size = New System.Drawing.Size(40, 40)
+        Me.Brick1.TabIndex = 4
+        Me.Brick1.Text = My.Resources.Strings.BrickLabel
+        Me.Brick1.Tag = "BrickLabel"
+        Me.Brick1.UseVisualStyleBackColor = False
         '
-        'BtnIce (long slippery ice floor)
+        'FloorIce (long ice floor connecting the whole stage)
         '
-        Me.BtnIce.BackColor = System.Drawing.Color.FromArgb(0, 192, 255)
-        Me.BtnIce.Location = New System.Drawing.Point(60, 355)
-        Me.BtnIce.Name = "BtnIce"
-        Me.BtnIce.Size = New System.Drawing.Size(330, 30)
-        Me.BtnIce.TabIndex = 5
-        Me.BtnIce.Text = "ice run!"
-        Me.BtnIce.UseVisualStyleBackColor = False
+        Me.FloorIce.BackColor = System.Drawing.Color.FromArgb(255, 173, 216, 230)
+        Me.FloorIce.Location = New System.Drawing.Point(149, 393)
+        Me.FloorIce.Name = "FloorIce"
+        Me.FloorIce.Size = New System.Drawing.Size(1070, 45)
+        Me.FloorIce.TabIndex = 5
+        Me.FloorIce.Text = My.Resources.Strings.Form4LongFloorJoke
+        Me.FloorIce.Tag = "Form4LongFloorJoke"
+        Me.FloorIce.UseVisualStyleBackColor = False
         '
-        'Break2 (breakable barrier guarding chimney entrance)
+        'Ceiling1
         '
-        Me.Break2.BackColor = System.Drawing.Color.FromArgb(255, 128, 0)
-        Me.Break2.Location = New System.Drawing.Point(455, 315)
-        Me.Break2.Name = "Break2"
-        Me.Break2.Size = New System.Drawing.Size(36, 36)
-        Me.Break2.TabIndex = 6
-        Me.Break2.UseVisualStyleBackColor = False
+        Me.Ceiling1.Location = New System.Drawing.Point(495, 12)
+        Me.Ceiling1.Name = "Ceiling1"
+        Me.Ceiling1.Size = New System.Drawing.Size(340, 45)
+        Me.Ceiling1.TabIndex = 6
+        Me.Ceiling1.Text = My.Resources.Strings.CeilingLabel
+        Me.Ceiling1.Tag = "CeilingLabel"
+        Me.Ceiling1.UseVisualStyleBackColor = True
         '
-        'WallL (left wall of wall-jump chimney)
+        'WallCorridor
         '
-        Me.WallL.Location = New System.Drawing.Point(495, 150)
-        Me.WallL.Name = "WallL"
-        Me.WallL.Size = New System.Drawing.Size(26, 210)
-        Me.WallL.TabIndex = 7
-        Me.WallL.UseVisualStyleBackColor = True
+        Me.WallCorridor.Location = New System.Drawing.Point(560, 165)
+        Me.WallCorridor.Name = "WallCorridor"
+        Me.WallCorridor.Size = New System.Drawing.Size(36, 222)
+        Me.WallCorridor.TabIndex = 7
+        Me.WallCorridor.Text = My.Resources.Strings.WallVertical
+        Me.WallCorridor.Tag = "WallVertical"
+        Me.WallCorridor.UseVisualStyleBackColor = True
         '
-        'WallR (right wall of wall-jump chimney)
+        'Platform2 (reversed conveyor pushing left)
         '
-        Me.WallR.Location = New System.Drawing.Point(585, 120)
-        Me.WallR.Name = "WallR"
-        Me.WallR.Size = New System.Drawing.Size(26, 240)
-        Me.WallR.TabIndex = 8
-        Me.WallR.UseVisualStyleBackColor = True
+        Me.Platform2.Location = New System.Drawing.Point(598, 242)
+        Me.Platform2.Maximum = 50
+        Me.Platform2.Name = "Platform2"
+        Me.Platform2.Size = New System.Drawing.Size(243, 45)
+        Me.Platform2.TabIndex = 8
         '
-        'BtnHigh (top landing after chimney)
+        'Brick2
         '
-        Me.BtnHigh.Location = New System.Drawing.Point(615, 120)
-        Me.BtnHigh.Name = "BtnHigh"
-        Me.BtnHigh.Size = New System.Drawing.Size(60, 26)
-        Me.BtnHigh.TabIndex = 9
-        Me.BtnHigh.UseVisualStyleBackColor = True
+        Me.Brick2.BackColor = System.Drawing.Color.FromArgb(255, 128, 0)
+        Me.Brick2.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Brick2.Location = New System.Drawing.Point(710, 125)
+        Me.Brick2.Name = "Brick2"
+        Me.Brick2.Size = New System.Drawing.Size(40, 40)
+        Me.Brick2.TabIndex = 9
+        Me.Brick2.Text = My.Resources.Strings.BrickLabel
+        Me.Brick2.Tag = "BrickLabel"
+        Me.Brick2.UseVisualStyleBackColor = False
         '
-        'TrackBar2 (reversed conveyor pushing left)
+        'FloorMid
         '
-        Me.TrackBar2.Location = New System.Drawing.Point(420, 75)
-        Me.TrackBar2.Name = "TrackBar2"
-        Me.TrackBar2.Size = New System.Drawing.Size(150, 45)
-        Me.TrackBar2.TabIndex = 10
+        Me.FloorMid.Location = New System.Drawing.Point(847, 242)
+        Me.FloorMid.Name = "FloorMid"
+        Me.FloorMid.Size = New System.Drawing.Size(140, 145)
+        Me.FloorMid.TabIndex = 10
+        Me.FloorMid.Text = My.Resources.Strings.Form4Concrete
+        Me.FloorMid.Tag = "Form4Concrete"
+        Me.FloorMid.UseVisualStyleBackColor = True
         '
-        'BtnGoal (final goal platform)
+        'WallChimneyL
         '
-        Me.BtnGoal.Location = New System.Drawing.Point(690, 95)
-        Me.BtnGoal.Name = "BtnGoal"
-        Me.BtnGoal.Size = New System.Drawing.Size(90, 26)
-        Me.BtnGoal.TabIndex = 11
-        Me.BtnGoal.Text = "Goal"
-        Me.BtnGoal.UseVisualStyleBackColor = True
+        Me.WallChimneyL.Location = New System.Drawing.Point(1045, 95)
+        Me.WallChimneyL.Name = "WallChimneyL"
+        Me.WallChimneyL.Size = New System.Drawing.Size(36, 224)
+        Me.WallChimneyL.TabIndex = 11
+        Me.WallChimneyL.Text = My.Resources.Strings.WallVertical
+        Me.WallChimneyL.Tag = "WallVertical"
+        Me.WallChimneyL.UseVisualStyleBackColor = True
         '
-        'CheckBox1 (flag)
+        'WallChimneyR
+        '
+        Me.WallChimneyR.Location = New System.Drawing.Point(1165, 165)
+        Me.WallChimneyR.Name = "WallChimneyR"
+        Me.WallChimneyR.Size = New System.Drawing.Size(36, 222)
+        Me.WallChimneyR.TabIndex = 12
+        Me.WallChimneyR.Text = My.Resources.Strings.WallVertical
+        Me.WallChimneyR.Tag = "WallVertical"
+        Me.WallChimneyR.UseVisualStyleBackColor = True
+        '
+        'Ceiling2
+        '
+        Me.Ceiling2.Location = New System.Drawing.Point(940, 12)
+        Me.Ceiling2.Name = "Ceiling2"
+        Me.Ceiling2.Size = New System.Drawing.Size(580, 45)
+        Me.Ceiling2.TabIndex = 13
+        Me.Ceiling2.Text = My.Resources.Strings.CeilingLabel
+        Me.Ceiling2.Tag = "CeilingLabel"
+        Me.Ceiling2.UseVisualStyleBackColor = True
+        '
+        'Brick3
+        '
+        Me.Brick3.BackColor = System.Drawing.Color.FromArgb(255, 128, 0)
+        Me.Brick3.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Brick3.Location = New System.Drawing.Point(1225, 165)
+        Me.Brick3.Name = "Brick3"
+        Me.Brick3.Size = New System.Drawing.Size(40, 40)
+        Me.Brick3.TabIndex = 14
+        Me.Brick3.Text = My.Resources.Strings.BrickLabel
+        Me.Brick3.Tag = "BrickLabel"
+        Me.Brick3.UseVisualStyleBackColor = False
+        '
+        'Platform3 (final conveyor right)
+        '
+        Me.Platform3.Location = New System.Drawing.Point(1210, 260)
+        Me.Platform3.Maximum = 50
+        Me.Platform3.Name = "Platform3"
+        Me.Platform3.Size = New System.Drawing.Size(243, 45)
+        Me.Platform3.TabIndex = 15
+        '
+        'FloorGoal
+        '
+        Me.FloorGoal.Location = New System.Drawing.Point(1285, 393)
+        Me.FloorGoal.Name = "FloorGoal"
+        Me.FloorGoal.Size = New System.Drawing.Size(243, 45)
+        Me.FloorGoal.TabIndex = 16
+        Me.FloorGoal.Text = My.Resources.Strings.Form4GuessWhat
+        Me.FloorGoal.Tag = "Form4GuessWhat"
+        Me.FloorGoal.UseVisualStyleBackColor = True
+        '
+        'WallEnd
+        '
+        Me.WallEnd.Location = New System.Drawing.Point(1492, 63)
+        Me.WallEnd.Name = "WallEnd"
+        Me.WallEnd.Size = New System.Drawing.Size(36, 324)
+        Me.WallEnd.TabIndex = 17
+        Me.WallEnd.Text = My.Resources.Strings.WallVertical
+        Me.WallEnd.Tag = "WallVertical"
+        Me.WallEnd.UseVisualStyleBackColor = True
+        '
+        'CheckBox1
         '
         Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Location = New System.Drawing.Point(730, 72)
+        Me.CheckBox1.Location = New System.Drawing.Point(1425, 368)
         Me.CheckBox1.Name = "CheckBox1"
-        Me.CheckBox1.Size = New System.Drawing.Size(15, 14)
-        Me.CheckBox1.TabIndex = 12
+        Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
+        Me.CheckBox1.TabIndex = 18
+        Me.CheckBox1.Text = My.Resources.Strings.FlagLabel
+        Me.CheckBox1.Tag = "FlagLabel"
         Me.CheckBox1.UseVisualStyleBackColor = True
-        '
-        'LabelHint
-        '
-        Me.LabelHint.AutoSize = True
-        Me.LabelHint.Location = New System.Drawing.Point(62, 395)
-        Me.LabelHint.Name = "LabelHint"
-        Me.LabelHint.Size = New System.Drawing.Size(270, 15)
-        Me.LabelHint.TabIndex = 13
-        Me.LabelHint.Text = "conveyor -> ice -> dash -> wall jump!"
         '
         'Fase04
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
-        Me.Controls.Add(Me.LabelHint)
+        Me.ClientSize = New System.Drawing.Size(1540, 450)
         Me.Controls.Add(Me.CheckBox1)
-        Me.Controls.Add(Me.BtnGoal)
-        Me.Controls.Add(Me.TrackBar2)
-        Me.Controls.Add(Me.BtnHigh)
-        Me.Controls.Add(Me.WallR)
-        Me.Controls.Add(Me.WallL)
-        Me.Controls.Add(Me.Break2)
-        Me.Controls.Add(Me.BtnIce)
-        Me.Controls.Add(Me.BtnMid)
-        Me.Controls.Add(Me.Break1)
-        Me.Controls.Add(Me.TrackBar1)
-        Me.Controls.Add(Me.BtnStart)
+        Me.Controls.Add(Me.WallEnd)
+        Me.Controls.Add(Me.FloorGoal)
+        Me.Controls.Add(Me.Platform3)
+        Me.Controls.Add(Me.Brick3)
+        Me.Controls.Add(Me.Ceiling2)
+        Me.Controls.Add(Me.WallChimneyR)
+        Me.Controls.Add(Me.WallChimneyL)
+        Me.Controls.Add(Me.FloorMid)
+        Me.Controls.Add(Me.Brick2)
+        Me.Controls.Add(Me.Platform2)
+        Me.Controls.Add(Me.WallCorridor)
+        Me.Controls.Add(Me.Ceiling1)
+        Me.Controls.Add(Me.FloorIce)
+        Me.Controls.Add(Me.Brick1)
+        Me.Controls.Add(Me.WallStart)
+        Me.Controls.Add(Me.FloorLeft)
+        Me.Controls.Add(Me.Platform1)
         Me.Controls.Add(Me.Player)
         Me.Name = "Fase04"
         Me.Text = "Fase04"
-        CType(Me.TrackBar1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.TrackBar2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Platform2, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -186,16 +268,21 @@ Partial Class Fase04
 
     Friend WithEvents Player As Button
     Friend WithEvents CheckBox1 As CheckBox
-    Friend WithEvents BtnStart As Button
-    Friend WithEvents TrackBar1 As TrackBar
-    Friend WithEvents Break1 As Button
-    Friend WithEvents BtnMid As Button
-    Friend WithEvents BtnIce As Button
-    Friend WithEvents Break2 As Button
-    Friend WithEvents WallL As Button
-    Friend WithEvents WallR As Button
-    Friend WithEvents TrackBar2 As TrackBar
-    Friend WithEvents BtnHigh As Button
-    Friend WithEvents BtnGoal As Button
-    Friend WithEvents LabelHint As Label
+    Friend WithEvents Platform1 As TrackBar
+    Friend WithEvents Platform2 As TrackBar
+    Friend WithEvents Platform3 As TrackBar
+    Friend WithEvents FloorLeft As Button
+    Friend WithEvents FloorMid As Button
+    Friend WithEvents FloorIce As Button
+    Friend WithEvents FloorGoal As Button
+    Friend WithEvents WallStart As Button
+    Friend WithEvents WallCorridor As Button
+    Friend WithEvents WallChimneyL As Button
+    Friend WithEvents WallChimneyR As Button
+    Friend WithEvents WallEnd As Button
+    Friend WithEvents Ceiling1 As Button
+    Friend WithEvents Ceiling2 As Button
+    Friend WithEvents Brick1 As Button
+    Friend WithEvents Brick2 As Button
+    Friend WithEvents Brick3 As Button
 End Class
