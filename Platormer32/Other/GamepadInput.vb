@@ -37,6 +37,12 @@ Public Module GamepadInput
         Public Gamepad As XINPUT_GAMEPAD
     End Structure
 
+    <StructLayout(LayoutKind.Sequential)>
+    Private Structure XINPUT_VIBRATION
+        Public wLeftMotorSpeed As UShort
+        Public wRightMotorSpeed As UShort
+    End Structure
+
     <DllImport("xinput1_4.dll", EntryPoint:="XInputGetState")>
     Private Function XInputGetState14(dwUserIndex As UInteger, ByRef pState As XINPUT_STATE) As UInteger
     End Function
@@ -44,6 +50,16 @@ Public Module GamepadInput
     <DllImport("xinput9_1_0.dll", EntryPoint:="XInputGetState")>
     Private Function XInputGetState910(dwUserIndex As UInteger, ByRef pState As XINPUT_STATE) As UInteger
     End Function
+
+    <DllImport("xinput1_4.dll", EntryPoint:="XInputSetState")>
+    Private Function XInputSetState14(dwUserIndex As UInteger, ByRef pVibration As XINPUT_VIBRATION) As UInteger
+    End Function
+
+    <DllImport("xinput9_1_0.dll", EntryPoint:="XInputSetState")>
+    Private Function XInputSetState910(dwUserIndex As UInteger, ByRef pVibration As XINPUT_VIBRATION) As UInteger
+    End Function
+
+    Private _vibracaoTimer As Timer = Nothing
 
     Private _usarFallback910 As Boolean = False
     Private _indisponivel As Boolean = False
@@ -99,6 +115,51 @@ Public Module GamepadInput
         _reiniciarPressionado = False
         Return v
     End Function
+
+    ''' <summary>Aciona vibração curta no controle XInput 0 (ex.: ao quebrar um brick).</summary>
+    Public Sub Vibrar(Optional duracaoMs As Integer = 120,
+                      Optional forcaEsquerda As UShort = 28000,
+                      Optional forcaDireita As UShort = 18000)
+        If _indisponivel OrElse Not _conectado Then Return
+
+        Dim vib As New XINPUT_VIBRATION() With {
+            .wLeftMotorSpeed = forcaEsquerda,
+            .wRightMotorSpeed = forcaDireita
+        }
+        DefinirVibracaoSegura(0UI, vib)
+
+        If _vibracaoTimer Is Nothing Then
+            _vibracaoTimer = New Timer()
+            AddHandler _vibracaoTimer.Tick, AddressOf PararVibracao
+        End If
+        _vibracaoTimer.Stop()
+        _vibracaoTimer.Interval = Math.Max(20, duracaoMs)
+        _vibracaoTimer.Start()
+    End Sub
+
+    Private Sub PararVibracao(sender As Object, e As EventArgs)
+        If _vibracaoTimer IsNot Nothing Then _vibracaoTimer.Stop()
+        If _indisponivel Then Return
+        Dim zero As New XINPUT_VIBRATION() With {.wLeftMotorSpeed = 0, .wRightMotorSpeed = 0}
+        DefinirVibracaoSegura(0UI, zero)
+    End Sub
+
+    Private Sub DefinirVibracaoSegura(indice As UInteger, ByRef vib As XINPUT_VIBRATION)
+        If Not _usarFallback910 Then
+            Try
+                XInputSetState14(indice, vib)
+                Return
+            Catch ex As DllNotFoundException
+                _usarFallback910 = True
+            End Try
+        End If
+
+        Try
+            XInputSetState910(indice, vib)
+        Catch ex As DllNotFoundException
+            _indisponivel = True
+        End Try
+    End Sub
 
     ''' <summary>Navega botões de um menu com D-Pad/analógico (cima/baixo) e confirma com X/A.</summary>
     Public Sub ProcessarMenu(form As Form)
