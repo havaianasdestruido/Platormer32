@@ -18,6 +18,7 @@ Public Module SaveGame
     Private _moedas As Integer = 0
     Private _linhasExtras As New List(Of String)()
     Private _carregado As Boolean = False
+    Private _saveTimer As Timer = Nothing
 
     ''' <summary>Total de blocos quebrados (linha 1 do save.txt).</summary>
     Public ReadOnly Property BlocosQuebrados As Integer
@@ -74,7 +75,20 @@ Public Module SaveGame
         End Try
     End Sub
 
+    ''' <summary>
+    ''' Agenda a gravação para não bloquear o loop do jogo (100 FPS) com I/O de disco.
+    ''' </summary>
     Private Sub Salvar()
+        If _saveTimer Is Nothing Then
+            _saveTimer = New Timer() With {.Interval = 150}
+            AddHandler _saveTimer.Tick, AddressOf FlushSave
+        End If
+        _saveTimer.Stop()
+        _saveTimer.Start()
+    End Sub
+
+    Private Sub FlushSave(sender As Object, e As EventArgs)
+        If _saveTimer IsNot Nothing Then _saveTimer.Stop()
         Try
             Dim linhas As New List(Of String) From {
                 _blocosQuebrados.ToString(),

@@ -13,8 +13,8 @@ Partial Public Class GameLevel
     ''' <summary>Sincroniza o controle do jogador com playerPos.</summary>
     Protected Sub SincronizarJogador()
         If PlayerControl Is Nothing Then Return
-        PlayerControl.Left = playerPos.X
-        PlayerControl.Top = playerPos.Y
+        If PlayerControl.Left <> playerPos.X Then PlayerControl.Left = playerPos.X
+        If PlayerControl.Top <> playerPos.Y Then PlayerControl.Top = playerPos.Y
     End Sub
 
     ''' <summary>Lê o eixo horizontal (-1, 0, +1) a partir das teclas pressionadas.</summary>

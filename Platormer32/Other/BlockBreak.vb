@@ -1,6 +1,7 @@
 Partial Public Class GameLevel
     ''' <summary>Cor que marca um bloco como quebrável ao ser tocado pelo player.</summary>
     Private Shared ReadOnly CorBlocoQuebravel As Color = Color.FromArgb(255, 128, 0)
+    Private Shared ReadOnly ArgbBlocoQuebravel As Integer = CorBlocoQuebravel.ToArgb()
 
     ''' <summary>Um dos quatro mini-blocos gerados quando um bloco quebrável se divide.</summary>
     Private Class FragmentoBloco
@@ -29,11 +30,12 @@ Partial Public Class GameLevel
     ''' do fundo mantém os fragmentos acima da imagem e abaixo dos controles.
     ''' </summary>
     Private _fundoFragmentos As Control = Nothing
+    Private ReadOnly _brushFragmentos As New SolidBrush(CorBlocoQuebravel)
 
     ''' <summary>True quando o controle é um bloco quebrável (BackColor 255; 128; 0).</summary>
     Protected Function EhBlocoQuebravel(ctrl As Control) As Boolean
         If ctrl Is Nothing Then Return False
-        Return ctrl.BackColor.ToArgb() = CorBlocoQuebravel.ToArgb()
+        Return ctrl.BackColor.ToArgb() = ArgbBlocoQuebravel
     End Function
 
     ''' <summary>
@@ -137,14 +139,16 @@ Partial Public Class GameLevel
     Protected Sub AtualizarFragmentos()
         If _fragmentos.Count = 0 Then Return
 
-        ' Região antiga precisa repintar também, senão fica rastro dos fragmentos.
-        InvalidarFragmentos()
+        ' Uma única invalidação cobrindo posições antigas e novas (evita rastro sem repintar 2x)
+        Dim regiao As RectangleF = ParaSuperficie(_fragmentos(0).Rect)
 
         For i As Integer = _fragmentos.Count - 1 To 0 Step -1
             Dim f = _fragmentos(i)
+            regiao = RectangleF.Union(regiao, ParaSuperficie(f.Rect))
             f.Rect.X += f.Velocidade.X
             f.Rect.Y += f.Velocidade.Y
             f.Velocidade.Y += 0.18F ' gravidade leve nos fragmentos
+            regiao = RectangleF.Union(regiao, ParaSuperficie(f.Rect))
 
             If f.FramesAteFade > 0 Then
                 f.FramesAteFade -= 1
@@ -155,7 +159,10 @@ Partial Public Class GameLevel
             If f.Alpha <= 0 Then _fragmentos.RemoveAt(i)
         Next
 
-        InvalidarFragmentos()
+        If _fundoFragmentos IsNot Nothing Then
+            regiao.Inflate(4.0F, 4.0F)
+            _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
+        End If
     End Sub
 
     ''' <summary>Desenha os fragmentos com alpha real sobre a imagem de fundo, sob os controles de jogo.</summary>
@@ -166,9 +173,8 @@ Partial Public Class GameLevel
         For Each f In _fragmentos
             If f.Alpha <= 0 Then Continue For
             Dim rect As RectangleF = ParaSuperficie(f.Rect)
-            Using brush As New SolidBrush(Color.FromArgb(f.Alpha, CorBlocoQuebravel))
-                e.Graphics.FillRectangle(brush, rect.X, rect.Y, rect.Width, rect.Height)
-            End Using
+            _brushFragmentos.Color = Color.FromArgb(f.Alpha, CorBlocoQuebravel)
+            e.Graphics.FillRectangle(_brushFragmentos, rect.X, rect.Y, rect.Width, rect.Height)
         Next
     End Sub
 End Class
