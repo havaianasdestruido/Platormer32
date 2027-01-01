@@ -98,17 +98,16 @@ Partial Public Class GameLevel
                               rect.Width, rect.Height)
     End Function
 
-    ''' <summary>Repinta só a região ocupada pelos fragmentos (nunca o fundo inteiro).</summary>
+    ''' <summary>Repinta só a região ocupada por cada fragmento (nunca a diagonal da união inteira).</summary>
     Private Sub InvalidarFragmentos()
         If _fundoFragmentos Is Nothing OrElse _fragmentos.Count = 0 Then Return
 
-        Dim regiao As RectangleF = ParaSuperficie(_fragmentos(0).Rect)
-        For i As Integer = 1 To _fragmentos.Count - 1
-            regiao = RectangleF.Union(regiao, ParaSuperficie(_fragmentos(i).Rect))
+        For Each f In _fragmentos
+            Dim rect As RectangleF = ParaSuperficie(f.Rect)
+            Dim folga As Single = Math.Max(rect.Width, rect.Height) * 0.5F + 6.0F
+            rect.Inflate(folga, folga)
+            _fundoFragmentos.Invalidate(Rectangle.Ceiling(rect))
         Next
-        Dim diagonal As Single = Math.Max(regiao.Width, regiao.Height) * 0.5F + 6.0F
-        regiao.Inflate(diagonal, diagonal)
-        _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
     End Sub
 
     ''' <summary>
@@ -144,17 +143,22 @@ Partial Public Class GameLevel
     Protected Sub AtualizarFragmentos()
         If _fragmentos.Count = 0 Then Return
 
-        ' Uma única invalidação cobrindo posições antigas e novas (evita rastro sem repintar 2x)
-        Dim regiao As RectangleF = ParaSuperficie(_fragmentos(0).Rect)
-
         For i As Integer = _fragmentos.Count - 1 To 0 Step -1
             Dim f = _fragmentos(i)
-            regiao = RectangleF.Union(regiao, ParaSuperficie(f.Rect))
+            Dim antes As RectangleF = ParaSuperficie(f.Rect)
             f.Rect.X += f.Velocidade.X
             f.Rect.Y += f.Velocidade.Y
             f.Velocidade.Y += 0.18F ' gravidade leve nos fragmentos
             f.Angulo += f.VelocidadeAngular
-            regiao = RectangleF.Union(regiao, ParaSuperficie(f.Rect))
+            Dim depois As RectangleF = ParaSuperficie(f.Rect)
+
+            If _fundoFragmentos IsNot Nothing Then
+                Dim regiao As RectangleF = RectangleF.Union(antes, depois)
+                ' Folga para cobrir os cantos quando o fragmento está girado ~45°
+                Dim folga As Single = Math.Max(antes.Width, antes.Height) * 0.5F + 6.0F
+                regiao.Inflate(folga, folga)
+                _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
+            End If
 
             If f.FramesAteFade > 0 Then
                 f.FramesAteFade -= 1
@@ -164,19 +168,11 @@ Partial Public Class GameLevel
 
             If f.Alpha <= 0 Then _fragmentos.RemoveAt(i)
         Next
-
-        If _fundoFragmentos IsNot Nothing Then
-            ' Folga para cobrir os cantos quando o fragmento está girado ~45°
-            Dim diagonal As Single = Math.Max(regiao.Width, regiao.Height) * 0.5F + 6.0F
-            regiao.Inflate(diagonal, diagonal)
-            _fundoFragmentos.Invalidate(Rectangle.Ceiling(regiao))
-        End If
     End Sub
 
     ''' <summary>Desenha os fragmentos com alpha real sobre a imagem de fundo, sob os controles de jogo.</summary>
     Private Sub FundoFragmentos_Paint(sender As Object, e As PaintEventArgs)
         If _fragmentos.Count = 0 Then Return
-        e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias
 
         For Each f In _fragmentos
             If f.Alpha <= 0 Then Continue For
@@ -184,12 +180,11 @@ Partial Public Class GameLevel
             Dim cx As Single = rect.X + rect.Width / 2.0F
             Dim cy As Single = rect.Y + rect.Height / 2.0F
 
-            Dim estado As System.Drawing.Drawing2D.GraphicsState = e.Graphics.Save()
             e.Graphics.TranslateTransform(cx, cy)
             e.Graphics.RotateTransform(f.Angulo)
             _brushFragmentos.Color = Color.FromArgb(f.Alpha, CorBlocoQuebravel)
             e.Graphics.FillRectangle(_brushFragmentos, -rect.Width / 2.0F, -rect.Height / 2.0F, rect.Width, rect.Height)
-            e.Graphics.Restore(estado)
+            e.Graphics.ResetTransform()
         Next
     End Sub
 End Class
