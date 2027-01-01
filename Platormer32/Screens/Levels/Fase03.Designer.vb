@@ -1,5 +1,5 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class Form4
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+Partial Class Fase03
     Inherits GameLevel
 
     'Form overrides dispose to clean up the component list.
@@ -52,7 +52,8 @@ Partial Class Form4
         Me.Button6.Name = "Button6"
         Me.Button6.Size = New System.Drawing.Size(56, 145)
         Me.Button6.TabIndex = 26
-        Me.Button6.Text = "Little" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "grey" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "wall"
+        Me.Button6.Text = My.Resources.Strings.Form4LittleGreyWall
+        Me.Button6.Tag = "Form4LittleGreyWall"
         Me.Button6.UseVisualStyleBackColor = True
         '
         'Button5
@@ -61,7 +62,8 @@ Partial Class Form4
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(159, 145)
         Me.Button5.TabIndex = 25
-        Me.Button5.Text = "Concrete"
+        Me.Button5.Text = My.Resources.Strings.Form4Concrete
+        Me.Button5.Tag = "Form4Concrete"
         Me.Button5.UseVisualStyleBackColor = True
         '
         'Button4
@@ -70,8 +72,8 @@ Partial Class Form4
         Me.Button4.Name = "Button4"
         Me.Button4.Size = New System.Drawing.Size(1379, 45)
         Me.Button4.TabIndex = 24
-        Me.Button4.Text = "A really long floor that covers a good area of the map. Think about it like a rea" &
-    "lly extense floating platform. It's like a very very big concrete floor."
+        Me.Button4.Text = My.Resources.Strings.Form4LongFloorJoke
+        Me.Button4.Tag = "Form4LongFloorJoke"
         Me.Button4.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(173, Byte), Integer), CType(CType(216, Byte), Integer), CType(CType(230, Byte), Integer))
         Me.Button4.UseVisualStyleBackColor = False
         '
@@ -81,7 +83,8 @@ Partial Class Form4
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(131, 300)
         Me.Button3.TabIndex = 23
-        Me.Button3.Text = "It might look" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "like weird, but" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "guess what?" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "I'm a wall too!"
+        Me.Button3.Text = My.Resources.Strings.Form4WallJoke
+        Me.Button3.Tag = "Form4WallJoke"
         Me.Button3.UseVisualStyleBackColor = True
         '
         'Button2
@@ -90,7 +93,8 @@ Partial Class Form4
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(120, 33)
         Me.Button2.TabIndex = 22
-        Me.Button2.Text = "Guess what"
+        Me.Button2.Text = My.Resources.Strings.Form4GuessWhat
+        Me.Button2.Tag = "Form4GuessWhat"
         Me.Button2.UseVisualStyleBackColor = True
         '
         'Button1
@@ -99,7 +103,8 @@ Partial Class Form4
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(36, 224)
         Me.Button1.TabIndex = 21
-        Me.Button1.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button1.Text = My.Resources.Strings.WallVertical
+        Me.Button1.Tag = "WallVertical"
         Me.Button1.UseVisualStyleBackColor = True
         '
         'CheckBox1
@@ -109,7 +114,8 @@ Partial Class Form4
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
         Me.CheckBox1.TabIndex = 20
-        Me.CheckBox1.Text = "Flag"
+        Me.CheckBox1.Text = My.Resources.Strings.FlagLabel
+        Me.CheckBox1.Tag = "FlagLabel"
         Me.CheckBox1.UseVisualStyleBackColor = True
         '
         'Platform3
@@ -134,7 +140,8 @@ Partial Class Form4
         Me.Wall.Name = "Wall"
         Me.Wall.Size = New System.Drawing.Size(226, 45)
         Me.Wall.TabIndex = 16
-        Me.Wall.Text = "F L O O R"
+        Me.Wall.Text = My.Resources.Strings.WallSpacedFloor
+        Me.Wall.Tag = "WallSpacedFloor"
         Me.Wall.UseVisualStyleBackColor = True
         '
         'Player
@@ -152,7 +159,8 @@ Partial Class Form4
         Me.Button7.Name = "Button7"
         Me.Button7.Size = New System.Drawing.Size(568, 45)
         Me.Button7.TabIndex = 27
-        Me.Button7.Text = "CEILING"
+        Me.Button7.Text = My.Resources.Strings.CeilingLabel
+        Me.Button7.Tag = "CeilingLabel"
         Me.Button7.UseVisualStyleBackColor = True
         '
         'Button8
@@ -161,7 +169,8 @@ Partial Class Form4
         Me.Button8.Name = "Button8"
         Me.Button8.Size = New System.Drawing.Size(36, 211)
         Me.Button8.TabIndex = 28
-        Me.Button8.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button8.Text = My.Resources.Strings.WallVertical
+        Me.Button8.Tag = "WallVertical"
         Me.Button8.UseVisualStyleBackColor = True
         '
         'Button9
@@ -170,7 +179,8 @@ Partial Class Form4
         Me.Button9.Name = "Button9"
         Me.Button9.Size = New System.Drawing.Size(36, 224)
         Me.Button9.TabIndex = 29
-        Me.Button9.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button9.Text = My.Resources.Strings.WallVertical
+        Me.Button9.Tag = "WallVertical"
         Me.Button9.UseVisualStyleBackColor = True
         '
         'Button10
@@ -179,7 +189,8 @@ Partial Class Form4
         Me.Button10.Name = "Button10"
         Me.Button10.Size = New System.Drawing.Size(36, 308)
         Me.Button10.TabIndex = 30
-        Me.Button10.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button10.Text = My.Resources.Strings.WallVertical
+        Me.Button10.Tag = "WallVertical"
         Me.Button10.UseVisualStyleBackColor = True
         '
         'Button11
@@ -188,7 +199,8 @@ Partial Class Form4
         Me.Button11.Name = "Button11"
         Me.Button11.Size = New System.Drawing.Size(120, 33)
         Me.Button11.TabIndex = 31
-        Me.Button11.Text = "Guess what"
+        Me.Button11.Text = My.Resources.Strings.Form4GuessWhat
+        Me.Button11.Tag = "Form4GuessWhat"
         Me.Button11.UseVisualStyleBackColor = True
         '
         'PictureBox1
@@ -209,7 +221,8 @@ Partial Class Form4
         Me.Button12.Name = "Button12"
         Me.Button12.Size = New System.Drawing.Size(40, 40)
         Me.Button12.TabIndex = 33
-        Me.Button12.Text = "BRI" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CK"
+        Me.Button12.Text = My.Resources.Strings.BrickLabel
+        Me.Button12.Tag = "BrickLabel"
         Me.Button12.UseVisualStyleBackColor = False
         '
         'Button13
@@ -220,10 +233,11 @@ Partial Class Form4
         Me.Button13.Name = "Button13"
         Me.Button13.Size = New System.Drawing.Size(40, 40)
         Me.Button13.TabIndex = 34
-        Me.Button13.Text = "BRI" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CK"
+        Me.Button13.Text = My.Resources.Strings.BrickLabel
+        Me.Button13.Tag = "BrickLabel"
         Me.Button13.UseVisualStyleBackColor = False
         '
-        'Form4
+        'Fase03
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -247,8 +261,8 @@ Partial Class Form4
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Player)
         Me.Controls.Add(Me.PictureBox1)
-        Me.Name = "Form4"
-        Me.Text = "Form4"
+        Me.Name = "Fase03"
+        Me.Text = "Fase03"
         CType(Me.Platform3, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()

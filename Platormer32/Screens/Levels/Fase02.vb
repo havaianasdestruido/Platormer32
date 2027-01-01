@@ -1,12 +1,12 @@
-﻿Public Class Form3
+Public Class Fase02
     Inherits GameLevel
 
-    Private Sub Form3_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Private Sub Fase02_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         PictureBox1.SendToBack() ' fundo em runtime (o designer usa a ordem inversa de Controls.Add)
 
         SetupLevel(Player,
                    CheckBox1,
-                   Function() New Form4(),
+                   Function() New Fase03(),
                    {Platform1, TrackBar1, Wall, Button1},
                    {Platform1, TrackBar1, Wall, Button1},
                    {Platform1, TrackBar1},

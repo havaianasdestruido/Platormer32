@@ -1,4 +1,4 @@
-﻿Public Class Title
+Public Class Title
     Private ReadOnly _baseSizes As New Dictionary(Of Button, Size)()
     Private ReadOnly _baseLocations As New Dictionary(Of Button, Point)()
     Private ReadOnly _baseFonts As New Dictionary(Of Button, Font)()
@@ -17,7 +17,11 @@
         Timer1.Interval = 50
         Timer1.Enabled = True
 
-        Dim buttons As Button() = {Button1, Button2, Button3, Button4, Button5, Button6}
+        Localization.LocalizeForm(Me)
+        Dim tip As New ToolTip()
+        tip.SetToolTip(Button7, My.Resources.Strings.LanguageToggleTooltip)
+
+        Dim buttons As Button() = {Button1, Button2, Button3, Button4, Button5, Button6, Button7}
         For Each btn As Button In buttons
             btn.AutoSize = False
             _baseSizes(btn) = btn.Size
@@ -119,17 +123,17 @@
     End Sub
 
     Private ReadOnly _labelClicks As String() = { ' funni
-    "ouch!",
-    "hey, watch it!",
-    "stop clicking me!",
-    "okay," & Environment.NewLine & "that's enough.",
-    "still here...",
-    ":(",
-    "creeper," & Environment.NewLine & "aww man!",
-    "why are you" & Environment.NewLine & "still clicking?",
-    "this is" & Environment.NewLine & "getting annoying.",
-    "do you want" & Environment.NewLine & "to play a clicker" & Environment.NewLine & "or a platformer?",
-    "m-mweow im a" & Environment.NewLine & "cute" & Environment.NewLine & "kemono" & Environment.NewLine & "furry"
+    My.Resources.Strings.ClickJoke01,
+    My.Resources.Strings.ClickJoke02,
+    My.Resources.Strings.ClickJoke03,
+    My.Resources.Strings.ClickJoke04,
+    My.Resources.Strings.ClickJoke05,
+    My.Resources.Strings.ClickJoke06,
+    My.Resources.Strings.ClickJoke07,
+    My.Resources.Strings.ClickJoke08,
+    My.Resources.Strings.ClickJoke09,
+    My.Resources.Strings.ClickJoke10,
+    My.Resources.Strings.ClickJoke11
 }
     Private _labelClickIndex As Integer = 0
 
@@ -141,11 +145,11 @@
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        ' close title and open form1 (first game level)
+        ' close title and open Tutorial (first game level)
         Debug.Print("Starting game...")
         Me.Hide()
-        Dim form1 As New Form1()
-        form1.Show()
+        Dim Tutorial As New Tutorial()
+        Tutorial.Show()
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click

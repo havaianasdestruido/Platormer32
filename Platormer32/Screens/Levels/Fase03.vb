@@ -1,7 +1,7 @@
-﻿Public Class Form4
+Public Class Fase03
     Inherits GameLevel
 
-    Private Sub Form4_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Private Sub Fase03_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         SetupLevel(Player,
                    CheckBox1,
                    Nothing,

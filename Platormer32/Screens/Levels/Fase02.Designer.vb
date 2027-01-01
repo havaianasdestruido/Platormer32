@@ -1,5 +1,5 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class Form3
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class Fase02
     Inherits GameLevel
 
     'Form overrides dispose to clean up the component list.
@@ -41,7 +41,8 @@ Partial Class Form3
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(50, 19)
         Me.CheckBox1.TabIndex = 20
-        Me.CheckBox1.Text = "Flag"
+        Me.CheckBox1.Text = My.Resources.Strings.FlagLabel
+        Me.CheckBox1.Tag = "FlagLabel"
         Me.CheckBox1.UseVisualStyleBackColor = True
         '
         'Platform1
@@ -57,7 +58,8 @@ Partial Class Form3
         Me.Wall.Name = "Wall"
         Me.Wall.Size = New System.Drawing.Size(36, 169)
         Me.Wall.TabIndex = 16
-        Me.Wall.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Wall.Text = My.Resources.Strings.WallVertical
+        Me.Wall.Tag = "WallVertical"
         Me.Wall.UseVisualStyleBackColor = True
         '
         'Player
@@ -66,7 +68,8 @@ Partial Class Form3
         Me.Player.Name = "Player"
         Me.Player.Size = New System.Drawing.Size(75, 70)
         Me.Player.TabIndex = 14
-        Me.Player.Text = "Player"
+        Me.Player.Text = My.Resources.Strings.PlayerLabel
+        Me.Player.Tag = "PlayerLabel"
         Me.Player.UseVisualStyleBackColor = True
         '
         'TrackBar1
@@ -82,7 +85,8 @@ Partial Class Form3
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(36, 169)
         Me.Button1.TabIndex = 21
-        Me.Button1.Text = "W" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "A" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "L"
+        Me.Button1.Text = My.Resources.Strings.WallVertical
+        Me.Button1.Tag = "WallVertical"
         Me.Button1.UseVisualStyleBackColor = True
         '
         'PictureBox1
@@ -95,7 +99,7 @@ Partial Class Form3
         Me.PictureBox1.TabIndex = 23
         Me.PictureBox1.TabStop = False
         '
-        'Form3
+        'Fase02
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -107,8 +111,8 @@ Partial Class Form3
         Me.Controls.Add(Me.Wall)
         Me.Controls.Add(Me.Player)
         Me.Controls.Add(Me.PictureBox1)
-        Me.Name = "Form3"
-        Me.Text = "Form3"
+        Me.Name = "Fase02"
+        Me.Text = "Fase02"
         CType(Me.Platform1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.TrackBar1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()

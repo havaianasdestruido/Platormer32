@@ -1,10 +1,10 @@
-﻿Public Class Form1
+Public Class Tutorial
     Inherits GameLevel
 
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Private Sub Tutorial_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         SetupLevel(Player,
                    CheckBox1,
-                   Function() New Form2(),
+                   Function() New Fase01(),
                    {Floor, Wall, Platform1, Platform2, Platform3},
                    {Wall, Platform1, Platform2, Platform3},
                    {Platform1, Platform3},
