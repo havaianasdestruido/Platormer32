@@ -72,14 +72,31 @@ Partial Public Class GameLevel
         End If
     End Sub
 
+    ''' <summary>Cores do rastro (COLORREF = 0x00BBGGRR) e brushes GDI em cache para não recriar a cada frame.</summary>
+    Private Shared ReadOnly CoresRastro As UInteger() = {
+        &H00804000UI, ' azul escuro (cauda)
+        &H00C08000UI, ' azul médio
+        &H00FFFF00UI, ' ciano
+        &H00FFFF80UI  ' ciano claro (cabeça)
+    }
+    Private Shared ReadOnly BrushesRastro As IntPtr() = {
+        CreateSolidBrush(CoresRastro(0)),
+        CreateSolidBrush(CoresRastro(1)),
+        CreateSolidBrush(CoresRastro(2)),
+        CreateSolidBrush(CoresRastro(3))
+    }
+
     ''' <summary>Avança o dash e desenha o rastro colorido sobre todos os controles.</summary>
     Protected Sub AtualizarDash()
-        ' Repaint LOCALIZADO só das regiões onde havia rastro (nunca a janela inteira)
-        For Each r In _rastroDesenhado
-            Dim limpar As Rectangle = r
-            limpar.Inflate(2, 2)
-            Me.Invalidate(limpar, True)
-        Next
+        ' Repaint LOCALIZADO em uma única chamada (evita múltiplos passeios nos controles filhos)
+        If _rastroDesenhado.Count > 0 Then
+            Dim uniao As Rectangle = _rastroDesenhado(0)
+            For i As Integer = 1 To _rastroDesenhado.Count - 1
+                uniao = Rectangle.Union(uniao, _rastroDesenhado(i))
+            Next
+            uniao.Inflate(2, 2)
+            Me.Invalidate(uniao, True)
+        End If
 
         If DashAtivo Then
             FramesDash -= 1
@@ -110,14 +127,8 @@ Partial Public Class GameLevel
         Dim hdc As IntPtr = GetDC(IntPtr.Zero)
         If hdc = IntPtr.Zero Then Return
 
-        Dim cores As UInteger() = {
-            &H00804000UI, ' azul escuro (cauda)
-            &H00C08000UI, ' azul médio
-            &H00FFFF00UI, ' ciano
-            &H00FFFF80UI  ' ciano claro (cabeça)
-        }
-
         Dim limiteCliente As Rectangle = Me.RectangleToScreen(Me.ClientRectangle)
+        Dim antigo As IntPtr = IntPtr.Zero
 
         Try
             For i As Integer = 0 To retangulos.Count - 1
@@ -125,17 +136,15 @@ Partial Public Class GameLevel
                 r.Intersect(limiteCliente)
                 If r.IsEmpty Then Continue For
 
-                Dim idx As Integer = Math.Min(cores.Length - 1, i * cores.Length \ Math.Max(1, retangulos.Count))
-                Dim brush As IntPtr = CreateSolidBrush(cores(idx))
-                Dim antigo As IntPtr = SelectObject(hdc, brush)
-                Try
-                    PatBlt(hdc, r.Left, r.Top, r.Width, r.Height, PATINVERT)
-                Finally
-                    SelectObject(hdc, antigo)
-                    DeleteObject(brush)
-                End Try
+                Dim idx As Integer = Math.Min(BrushesRastro.Length - 1, i * BrushesRastro.Length \ Math.Max(1, retangulos.Count))
+                Dim brush As IntPtr = BrushesRastro(idx)
+                If brush = IntPtr.Zero Then Continue For
+                Dim prev As IntPtr = SelectObject(hdc, brush)
+                If antigo = IntPtr.Zero Then antigo = prev
+                PatBlt(hdc, r.Left, r.Top, r.Width, r.Height, PATINVERT)
             Next
         Finally
+            If antigo <> IntPtr.Zero Then SelectObject(hdc, antigo)
             ReleaseDC(IntPtr.Zero, hdc)
         End Try
     End Sub
