@@ -50,7 +50,7 @@ Public Class LevelSelector
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click
-        imAshamedThatIAddedTooManyLevels()
+        AbrirNivel(New Fase04()) ' Level 5
     End Sub
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click

@@ -157,6 +157,12 @@
     <Compile Include="Screens\Levels\Fase03.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Screens\Levels\Fase04.Designer.vb">
+      <DependentUpon>Fase04.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Screens\Levels\Fase04.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Screens\Title.Designer.vb">
       <DependentUpon>Title.vb</DependentUpon>
     </Compile>
