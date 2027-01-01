@@ -1,6 +1,13 @@
 Public Class LevelSelector
+    Private WithEvents _gamepadTimer As New Timer() With {.Interval = 50}
+
     Private Sub LevelSelector_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Debug.Print("LevelSelector screen loaded")
+        _gamepadTimer.Start()
+    End Sub
+
+    Private Sub _gamepadTimer_Tick(sender As Object, e As EventArgs) Handles _gamepadTimer.Tick
+        GamepadInput.ProcessarMenu(Me)
     End Sub
 
     Private Sub LevelSelector_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing

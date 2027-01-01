@@ -49,6 +49,7 @@ Public Class Title
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
         UpdateRainbowLabel()
         UpdateButtonScales()
+        GamepadInput.ProcessarMenu(Me)
 #If DEBUG Then
         'Debug.Print($"Label color: {Label1.ForeColor}, Button1 scale: {_currentScales(Button1):F2}")
 #End If

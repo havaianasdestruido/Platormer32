@@ -6,6 +6,7 @@ Imports System.Runtime.InteropServices
 ''' </summary>
 Public Module GamepadInput
     Private Const XINPUT_GAMEPAD_DPAD_UP As UShort = &H1
+    Private Const XINPUT_GAMEPAD_DPAD_DOWN As UShort = &H2
     Private Const XINPUT_GAMEPAD_DPAD_LEFT As UShort = &H4
     Private Const XINPUT_GAMEPAD_DPAD_RIGHT As UShort = &H8
     Private Const XINPUT_GAMEPAD_BACK As UShort = &H20
@@ -52,6 +53,11 @@ Public Module GamepadInput
     Private _puloSegurado As Boolean = False
     Private _dashPressionado As Boolean = False
     Private _voltarPressionado As Boolean = False
+    Private _cimaAnterior As Boolean = False
+    Private _baixoAnterior As Boolean = False
+    Private _cimaPressionado As Boolean = False
+    Private _baixoPressionado As Boolean = False
+    Private _confirmarPressionado As Boolean = False
 
     Public ReadOnly Property Conectado As Boolean
         Get
@@ -85,12 +91,35 @@ Public Module GamepadInput
         Return v
     End Function
 
+    ''' <summary>Navega botões de um menu com D-Pad/analógico (cima/baixo) e confirma com X/A.</summary>
+    Public Sub ProcessarMenu(form As Form)
+        If form Is Nothing OrElse Not form.Visible Then Return
+        Atualizar()
+
+        If _cimaPressionado Then
+            _cimaPressionado = False
+            form.SelectNextControl(form.ActiveControl, False, True, True, True)
+        ElseIf _baixoPressionado Then
+            _baixoPressionado = False
+            form.SelectNextControl(form.ActiveControl, True, True, True, True)
+        End If
+
+        If _confirmarPressionado Then
+            _confirmarPressionado = False
+            Dim btn = TryCast(form.ActiveControl, Button)
+            If btn IsNot Nothing AndAlso btn.Enabled Then btn.PerformClick()
+        End If
+    End Sub
+
     ''' <summary>Lê o estado do primeiro controle XInput conectado (índice 0).</summary>
     Public Sub Atualizar()
         _eixoX = 0
         _puloSegurado = False
         _dashPressionado = False
         _voltarPressionado = False
+        _cimaPressionado = False
+        _baixoPressionado = False
+        _confirmarPressionado = False
 
         If _indisponivel Then Return
 
@@ -99,6 +128,8 @@ Public Module GamepadInput
         If resultado <> ERROR_SUCCESS Then
             _conectado = False
             _botoesAnteriores = 0
+            _cimaAnterior = False
+            _baixoAnterior = False
             Return
         End If
 
@@ -115,8 +146,19 @@ Public Module GamepadInput
             _eixoX += 1
         End If
 
+        ' Navegação vertical em menus: D-Pad ou analógico esquerdo (borda de descida)
+        Dim cimaAgora As Boolean = (btn And XINPUT_GAMEPAD_DPAD_UP) <> 0 OrElse estado.Gamepad.sThumbLY > DEADZONE_ESQUERDO
+        Dim baixoAgora As Boolean = (btn And XINPUT_GAMEPAD_DPAD_DOWN) <> 0 OrElse estado.Gamepad.sThumbLY < -DEADZONE_ESQUERDO
+        _cimaPressionado = cimaAgora AndAlso Not _cimaAnterior
+        _baixoPressionado = baixoAgora AndAlso Not _baixoAnterior
+        _cimaAnterior = cimaAgora
+        _baixoAnterior = baixoAgora
+
         ' Pulo: botão A ou D-Pad Cima
         _puloSegurado = (btn And (XINPUT_GAMEPAD_A Or XINPUT_GAMEPAD_DPAD_UP)) <> 0
+
+        ' Confirmar em menus: X ou A
+        _confirmarPressionado = (recemPressionados And (XINPUT_GAMEPAD_X Or XINPUT_GAMEPAD_A)) <> 0
 
         ' Dash: X, B, LB ou RB (borda de descida / novo clique)
         Const mascaraDash As UShort = XINPUT_GAMEPAD_X Or XINPUT_GAMEPAD_B Or XINPUT_GAMEPAD_LEFT_SHOULDER Or XINPUT_GAMEPAD_RIGHT_SHOULDER
