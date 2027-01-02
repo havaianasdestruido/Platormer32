@@ -105,7 +105,7 @@ Gadgets, Abilities & Creative Mechanics
 55. Shrink / Size Shift: Becoming tiny to fit through cracks and jump higher relative to body size.
 56. Shadow / Decoy Swap: Throwing a marker forward and teleporting to its location.
 
-# AI Disclosure
+# AI Disclosure / Usagem de IA
 Partes do código foram feitas com ajuda de IA: o opencode ajudou a
 generalizar o código das fases e em ajustes de gameplay, e o Muse
 fez correções via pull request, o Level 5 e o sistema de save. O level
