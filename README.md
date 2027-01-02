@@ -13,7 +13,7 @@ Jogo de plataforma aonde todos os sprites são controles do Windows.
 - [x] Mecanica de Dash
 - [ ] Mecanica de Dash no Vidro (passthough)
 - [ ] Mecanica de Plank (tabulas no chao que voce quebra quando pula + dá dash + segura pra baixo pra dar um pound)
-- [ ] Música XMOD/ByteBeat
+- [ ] Música XMOD/ByteBeat/MIDI
 - [ ] SFX
 - [x] Tradução pra English :united-state:
 - [x] Add coeams that unlock new areas (WIP)
