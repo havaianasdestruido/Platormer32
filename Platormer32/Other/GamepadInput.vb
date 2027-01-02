@@ -135,6 +135,7 @@ Public Module GamepadInput
         _vibracaoTimer.Stop()
         _vibracaoTimer.Interval = Math.Max(20, duracaoMs)
         _vibracaoTimer.Start()
+        Debug.Print("Vibracão!")
     End Sub
 
     Private Sub PararVibracao(sender As Object, e As EventArgs)
