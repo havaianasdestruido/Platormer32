@@ -16,9 +16,9 @@ Jogo de plataforma aonde todos os sprites são controles do Windows.
 - [ ] Música XMOD/ByteBeat
 - [ ] SFX
 - [x] Tradução pra English :united-state:
-- [ ] Add coeams that unlock new areas
-- [ ] Paid skins so i can earn money
-- [ ] Gambling so i can earn more money
+- [x] Add coeams that unlock new areas (WIP)
+- [ ] Paid skins so i can earn money (joke iykyk)
+- [ ] Gambling so i can earn more money (RNG with in game coins and some card-related minigames)
 - [x] Car selling services so i can became even richer muahahahahahah
 
 ## Movimentação
